@@ -1,0 +1,59 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+test-results/
+playwright-report/
+*.tsbuildinfo
+.DS_Store
+
+# Local agent history, browser captures and rebuildable indexes.
+/.omo/
+/backend/.omo/
+/.codegraph/
+/.playwright-cli/
+/.playwright-mcp/
+/.cleanup/
+/.artifacts/
+/.archives/
+
+# Test outputs accidentally written at the repository root.
+/mutants/
+/http-*.json
+/--root
+
+# Publish written QA reports and source links; keep captures and raw runs locally.
+/docs/evidence/**/*
+!/docs/evidence/**/
+!/docs/evidence/**/*.md
+/docs/evidence/**/error-context.md
+/.worktrees/
+
+# Project-local artwork, authoring inputs and generated copies.
+/assets/source/**/*
+!/assets/source/**/
+!/assets/source/**/LICENSE.txt
+!/assets/source/**/*.md
+!/assets/source/**/contracts/*.json
+/public/assets/steelworks/
+/public/favicon.svg
+/design/mockups/**/*.png
+/scripts/assets/build.py
+/tests/fixtures/mechanical-followers/generated/
+/tests/fixtures/mechanical-followers/build.py
+/tests/fixtures/mechanical-followers/recipe.json
+
+# Required historical test inputs under .omo are explicitly force-added.
+# See docs/REPOSITORY_HYGIENE.md for the exact retained set.
