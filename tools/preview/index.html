@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SteelFlow 미리보기</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font: 17px/1.6 system-ui, sans-serif; background: #f3f5f6; color: #142e3b; max-width: 720px; margin: 6vh auto; padding: 0 24px; }
+    h1 { font-size: 2.1rem; line-height: 1.2; }
+    h2 { font-size: 1.2rem; margin: 0; }
+    a { color: #0d5170; }
+    nav { display: grid; gap: 14px; margin: 2rem 0; }
+    nav a { background: white; border: 1px solid #bdcbd0; padding: 15px 20px; border-radius: 6px; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { border-color: #205f75; text-decoration: underline; }
+    small { color: #4a626d; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SteelFlow 미리보기</h1>
+    <p>원료 이송 경로를 직접 조작하거나, 검증된 주조 시료의 움직임을 영상으로 볼 수 있습니다.</p>
+    <nav aria-label="미리보기 선택">
+      <a href="/watch/guide-99.mp4"><h2>G08 주조 시료 영상</h2>원본 촬영에서 확인한 제품 시간 99초 정지까지</a>
+      <a href="/?inspect=routes&amp;preset=ore-journey"><h2>3D 원료 이송</h2>야적장에서 장입까지 연속 경로 재생</a>
+      <a href="/?inspect=routes"><h2>전체 공장 경로</h2>제품별 경로와 공정 단계 선택</a>
+      <a href="/tests/fixtures/miniature-preview/carbon.html"><h2>탄소강 설비 검사</h2>설비 35종 선택 및 추가 4종 보기</a>
+      <a href="/alloy.html"><h2>스테인리스·티타늄 설비 후보</h2>설비별 원본 형상과 클립 검사</a>
+    </nav>
+    <small>산업 운행 승인 대기 · 2026-11-28</small>
+  </main>
+</body>
+</html>
