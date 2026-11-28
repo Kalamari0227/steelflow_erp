@@ -306,15 +306,49 @@ function decodedNodes(scene: Object3D, asset: Asset): ReadonlyMap<string, Object
 
 const readOwned: AssetReader = async (url, signal) => {
   // Direct URL keeps the owned signal connected through body consumption without an intermediate Request.
-  const controller = new AbortController(), abort = () => controller.abort(signal.reason);
+  const controller = new AbortController();
+  let rejectOwned: (reason: unknown) => void = () => undefined;
+  let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
+  const interrupted = new Promise<never>((_resolve, reject) => { rejectOwned = reject; });
+  const stop = (reason: unknown) => {
+    rejectOwned(reason);
+    controller.abort(reason);
+    if (reader) void reader.cancel(reason).catch(rejectOwned);
+  };
+  const abort = () => stop(signal.reason);
   signal.addEventListener('abort', abort, { once: true });
-  if (signal.aborted) abort();
-  const timer = setTimeout(() => controller.abort(new DOMException('Asset body deadline exceeded', 'TimeoutError')), 15_000);
-  try {
+  const timer = setTimeout(() => stop(new DOMException('Asset body deadline exceeded', 'TimeoutError')), 15_000);
+  const reading = async (): Promise<ArrayBuffer> => {
+    controller.signal.throwIfAborted();
     const response = await fetch(url, { signal: controller.signal, redirect: 'error' });
+    if (controller.signal.aborted) {
+      await response.body?.cancel(controller.signal.reason);
+      controller.signal.throwIfAborted();
+    }
     if (!response.ok) controller.abort();
     requireAsset(response.ok, 'network', `HTTP ${response.status}`);
-    return await response.arrayBuffer();
+    if (!response.body) return new ArrayBuffer(0);
+    reader = response.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let length = 0;
+    try {
+      for (;;) {
+        const {done, value} = await reader.read();
+        controller.signal.throwIfAborted();
+        if (done) break;
+        chunks.push(value); length += value.byteLength;
+        requireAsset(Number.isSafeInteger(length), 'network', url);
+      }
+      const bytes = new Uint8Array(length);
+      let offset = 0;
+      for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+      return bytes.buffer;
+    } finally { reader.releaseLock(); reader = undefined; }
+  };
+  try {
+    const pending = Promise.race([reading(), interrupted]);
+    if (signal.aborted) abort();
+    return await pending;
   }
   finally { clearTimeout(timer); signal.removeEventListener('abort', abort); }
 };

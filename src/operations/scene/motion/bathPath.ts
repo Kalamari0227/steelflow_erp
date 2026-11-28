@@ -82,21 +82,22 @@ async function verifySourceBytes(sourceBytes: ReadonlyMap<string, Uint8Array>): 
   const snapshot = source.artifacts.map(artifact => {
     const bytes = sourceBytes.get(artifact.path);
     requireMotion(bytes !== undefined, 'binding', artifact.path);
+    // Intrinsic getters read the real view slots even when own properties shadow them.
+    const typedArray = Object.getPrototypeOf(Uint8Array.prototype);
+    const buffer = Object.getOwnPropertyDescriptor(typedArray, 'buffer')?.get;
+    const offset = Object.getOwnPropertyDescriptor(typedArray, 'byteOffset')?.get;
+    const extent = Object.getOwnPropertyDescriptor(typedArray, 'byteLength')?.get;
+    const byteLength = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength')?.get;
+    requireMotion(buffer !== undefined && offset !== undefined && extent !== undefined && byteLength !== undefined, 'binding', artifact.path);
     try {
-      // Intrinsic getters read the real view slots even when own properties shadow them.
-      const typedArray = Object.getPrototypeOf(Uint8Array.prototype);
-      const buffer = Object.getOwnPropertyDescriptor(typedArray, 'buffer')?.get;
-      const offset = Object.getOwnPropertyDescriptor(typedArray, 'byteOffset')?.get;
-      const extent = Object.getOwnPropertyDescriptor(typedArray, 'byteLength')?.get;
-      const byteLength = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength')?.get;
-      requireMotion(buffer !== undefined && offset !== undefined && extent !== undefined && byteLength !== undefined, 'binding', artifact.path);
       const backing = Reflect.apply(buffer, bytes, []);
       Reflect.apply(byteLength, backing, []);
       const slice = new Uint8Array(backing, Reflect.apply(offset, bytes, []), Reflect.apply(extent, bytes, []));
       return {artifact, bytes: new Uint8Array(slice)};
-    } catch (error) {
-      if (!(error instanceof TypeError)) throw error;
-      throw new MotionError('binding', artifact.path);
+    } catch (cause) {
+      const error = new MotionError('binding', artifact.path);
+      error.cause = cause;
+      throw error;
     }
   });
   for (const {artifact, bytes} of snapshot) {

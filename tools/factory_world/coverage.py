@@ -1,7 +1,9 @@
 """Bind actual spatial paths to the independent T2 identities and T4 policies."""
 from collections import defaultdict, deque
 from pathlib import Path
+from collections.abc import Callable
 from app.operations.world_spatial_types import SpatialCoverage
+from app.operations.world_layout_policy import REQUIRED_CONNECTION_MODES
 from tools.qa.coverage import parse_registry
 from tools.factory_world.builder import Builder
 
@@ -26,7 +28,8 @@ def path_between(b: Builder, endpoints: tuple[str,str], required_mode: str | Non
     raise AssertionError(('product path missing',endpoints))
 
 
-def add_coverage(b: Builder, root: Path) -> None:
+def add_coverage(b: Builder, root: Path,
+                 asset_resolver: Callable[[Builder, Path], None] | None = None) -> None:
     registry=parse_registry(root/'shared/coverage-registry.json')
     ports=defaultdict(list)
     for p in b.ports: ports[p.owner_id].append(p)
@@ -43,9 +46,7 @@ def add_coverage(b: Builder, root: Path) -> None:
     for item in registry.observed_inventory.compiled_connections:
         a,c=ports[item.from_equipment_id][0],ports[item.to_equipment_id][0]
         pair=(item.from_equipment_id,item.to_equipment_id)
-        preferred={('BF-A','BOF-A'):'hot_metal',('BOF-A','LF-A'):'ladle',
-            ('LF-A','CAST-SLAB'):'ladle',('LF-A','CAST-BLOOM'):'ladle',('LF-A','CAST-BILLET'):'ladle',
-            ('ORE-SOURCE','CHARGE-A'):'conveyor',('SHIP','CUSTOMER'):'sea'}.get(pair)
+        preferred=REQUIRED_CONNECTION_MODES.get(pair)
         segments=path_between(b,(a.node_id,c.node_id),preferred)
         b.coverage.append(SpatialCoverage(id='coverage:'+item.id,kind='connection',source_id=item.id,
             product_ids=(item.product_id,),owner_id=item.from_equipment_id,socket_id=a.socket_id,
@@ -65,6 +66,9 @@ def add_coverage(b: Builder, root: Path) -> None:
             incident=tuple(s.id for s in b.segments if s.from_node_id in node_ids or s.to_node_id in node_ids)
             b.coverage[i]=binding.model_copy(update={'segment_ids':incident})
     from app.operations.world_layout_requirements import LayoutRequirements
+    if asset_resolver is not None:
+        asset_resolver(b, root)
+        return
     requirements=LayoutRequirements.read(root)
     planned={'crane':'gantry:BF-A','unloader':'raw:unloader','stacker':'raw:stacker',
        'reclaimer':'raw-yard-reclaimer','conveyor':'raw-belt:0','hall':'hall-hr',

@@ -92,7 +92,12 @@ export const useNavigationStore = create<NavigationState>(set => ({
 }));
 export function connectNavigationUrl(browser: Pick<Window, 'location' | 'history' | 'addEventListener' | 'removeEventListener'> = window): () => void {
   useNavigationStore.getState().restore(browser.location.search);
-  const unsubscribe = useNavigationStore.subscribe(state => browser.history.replaceState(null, '', `${browser.location.pathname}${navigationSearch(state)}${browser.location.hash}`));
+  const unsubscribe = useNavigationStore.subscribe(state => {
+    const query = new URLSearchParams(navigationSearch(state));
+    const transport = new URLSearchParams(browser.location.search).get('transport');
+    if (transport === 'scene' || transport === 'legacy') query.set('transport', transport);
+    browser.history.replaceState(null, '', `${browser.location.pathname}?${query}${browser.location.hash}`);
+  });
   const restore = (): void => useNavigationStore.getState().restore(browser.location.search);
   browser.addEventListener('popstate', restore);
   return () => { unsubscribe(); browser.removeEventListener('popstate', restore); };

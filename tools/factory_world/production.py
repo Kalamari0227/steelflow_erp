@@ -38,7 +38,8 @@ def lines() -> tuple[HallLine,...]:
     return tuple(result)
 
 
-def make_hall(b: Builder, hall: HallLine) -> None:
+def make_hall(b: Builder, hall: HallLine, *, handling: bool = True,
+              electrical_turn: bool = True) -> None:
     x,_,z=hall.origin
     length=sum(SIZES[m.kind][0]+24 for m in hall.machines)+80
     height=max(SIZES[m.kind][1] for m in hall.machines)+12
@@ -68,13 +69,15 @@ def make_hall(b: Builder, hall: HallLine) -> None:
         transfer=b.port(machine.id,sockets[1],'roller')
         dock=b.port(machine.id,sockets[2],'road')
         ports.append(transfer)
-        crane_id='gantry:'+machine.id
-        b.owner(Placement(crane_id,'crane',hall.zone,(px+size[0]/2+8,0,z+60),(3,22,3)),
-                (socket('hook',(-size[0]/2-8,20,0)),))
-        b.cranes.append(CraneReach(id='reach:'+machine.id,owner_id=crane_id,socket_id='hook',
-            pick_port_ids=(work.id,transfer.id,dock.id),drop_port_ids=(work.id,transfer.id,dock.id),
-            max_radius_m=150,min_height_m=-25,max_height_m=10))
-        owner_ids.extend((machine.id,crane_id))
+        owner_ids.append(machine.id)
+        if handling:
+            crane_id='gantry:'+machine.id
+            b.owner(Placement(crane_id,'crane',hall.zone,(px+size[0]/2+8,0,z+60),(3,22,3)),
+                    (socket('hook',(-size[0]/2-8,20,0)),))
+            b.cranes.append(CraneReach(id='reach:'+machine.id,owner_id=crane_id,socket_id='hook',
+                pick_port_ids=(work.id,transfer.id,dock.id),drop_port_ids=(work.id,transfer.id,dock.id),
+                max_radius_m=150,min_height_m=-25,max_height_m=10))
+            owner_ids.append(crane_id)
         if machine.source:
             b.coverage.append(SpatialCoverage(id='coverage:'+machine.id,kind='source_function',
                 source_id=machine.source,product_ids=(hall.zone,),owner_id=machine.id,socket_id='work',
@@ -98,7 +101,7 @@ def make_hall(b: Builder, hall: HallLine) -> None:
     b.route('loaded:'+hall.id,'roller',forward,'loaded')
     b.route('empty:'+hall.id,'roller',reverse,'empty_return')
     b.route('holding:'+hall.id,'roller',(forward[0],),'holding')
-    if hall.zone in ('go', 'ngo'):
+    if electrical_turn and hall.zone in ('go', 'ngo'):
         turn_hall_south(b, hall)
 
 

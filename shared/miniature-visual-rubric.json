@@ -1,0 +1,1051 @@
+{
+  "schema_version": 1,
+  "visual_approval": "pending_task6_actual_pixels",
+  "world": {
+    "units": "m",
+    "up": "+Y",
+    "forward": "+X",
+    "physicalScale": 1,
+    "environmentScale": "world_meters",
+    "materialDimensionConversion": "mm_divided_by_1000",
+    "screenshotPlane": false
+  },
+  "token_source": "src/operations/scene/visualTokens.ts",
+  "variant_source": "shared/asset-requirements.json",
+  "product_source": "shared/coverage-registry.json",
+  "token_refs": [
+    "art",
+    "palette",
+    "materials",
+    "lighting",
+    "world",
+    "selection",
+    "labels",
+    "overlay",
+    "camera",
+    "motion",
+    "accessibility",
+    "lod"
+  ],
+  "references": [
+    {
+      "id": "ware:01",
+      "path": ".omo/evidence/warehouse-reference-20261106/frame-01.jpg",
+      "use": "art_direction",
+      "limitation": "2026-11-06 추출 정지 프레임 직접 열람. 원본 영상 동작·실제 SteelFlow 화면 증거가 아니다. 큰 카드는 복제하지 않는다."
+    },
+    {
+      "id": "ware:06",
+      "path": ".omo/evidence/warehouse-reference-20261106/frame-06.jpg",
+      "use": "art_direction",
+      "limitation": "2026-11-06 추출 정지 프레임 직접 열람. 원본 영상 동작·실제 SteelFlow 화면 증거가 아니다. 큰 카드는 복제하지 않는다."
+    },
+    {
+      "id": "ware:08",
+      "path": ".omo/evidence/warehouse-reference-20261106/frame-08.jpg",
+      "use": "art_direction",
+      "limitation": "2026-11-06 추출 정지 프레임 직접 열람. 원본 영상 동작·실제 SteelFlow 화면 증거가 아니다. 큰 카드는 복제하지 않는다."
+    },
+    {
+      "id": "ware:18",
+      "path": ".omo/evidence/warehouse-reference-20261106/frame-18.jpg",
+      "use": "art_direction",
+      "limitation": "2026-11-06 추출 정지 프레임 직접 열람. 원본 영상 동작·실제 SteelFlow 화면 증거가 아니다. 큰 카드는 복제하지 않는다."
+    },
+    {
+      "id": "mockup:A",
+      "path": "design/mockups/2026-10-25/a-miniature-overview.png",
+      "use": "art_direction",
+      "limitation": "공장 맥락·기능 밀도 참조. 실사 표면·발광선·표시된 날짜·수량은 수락 기준이 아니다."
+    },
+    {
+      "id": "mockup:B",
+      "path": "design/mockups/2026-10-25/b-operations-map.png",
+      "use": "art_direction",
+      "limitation": "공장 맥락·기능 밀도 참조. 실사 표면·발광선·표시된 날짜·수량은 수락 기준이 아니다."
+    },
+    {
+      "id": "mockup:C",
+      "path": "design/mockups/2026-10-25/c-material-follow.png",
+      "use": "art_direction",
+      "limitation": "공장 맥락·기능 밀도 참조. 실사 표면·발광선·표시된 날짜·수량은 수락 기준이 아니다."
+    },
+    {
+      "id": "process:hot-rolled",
+      "path": "docs/evidence/posco-reference/hot-rolled.png",
+      "use": "process_concept",
+      "limitation": "공개 공정 개념 참조. 실제 치수·속도·현재 서비스 실행을 증명하지 않는다."
+    },
+    {
+      "id": "process:plate",
+      "path": "docs/evidence/posco-reference/plate.png",
+      "use": "process_concept",
+      "limitation": "공개 공정 개념 참조. 실제 치수·속도·현재 서비스 실행을 증명하지 않는다."
+    },
+    {
+      "id": "process:wire-rod",
+      "path": "docs/evidence/posco-reference/wire-rod.png",
+      "use": "process_concept",
+      "limitation": "공개 공정 개념 참조. 실제 치수·속도·현재 서비스 실행을 증명하지 않는다."
+    },
+    {
+      "id": "process:cold-rolled",
+      "path": "docs/evidence/posco-reference/cold-rolled.png",
+      "use": "process_concept",
+      "limitation": "공개 공정 개념 참조. 실제 치수·속도·현재 서비스 실행을 증명하지 않는다."
+    },
+    {
+      "id": "process:coated",
+      "path": "docs/evidence/posco-reference/coated.png",
+      "use": "process_concept",
+      "limitation": "공개 공정 개념 참조. 실제 치수·속도·현재 서비스 실행을 증명하지 않는다."
+    },
+    {
+      "id": "process:electrogalvanized",
+      "path": "docs/evidence/posco-reference/electrogalvanized.png",
+      "use": "process_concept",
+      "limitation": "공개 공정 개념 참조. 실제 치수·속도·현재 서비스 실행을 증명하지 않는다."
+    },
+    {
+      "id": "process:electrical",
+      "path": "docs/evidence/posco-reference/electrical.png",
+      "use": "process_concept",
+      "limitation": "공개 공정 개념 참조. 실제 치수·속도·현재 서비스 실행을 증명하지 않는다."
+    },
+    {
+      "id": "process:electrical-non-oriented",
+      "path": "docs/evidence/posco-reference/electrical-non-oriented.png",
+      "use": "process_concept",
+      "limitation": "공개 공정 개념 참조. 실제 치수·속도·현재 서비스 실행을 증명하지 않는다."
+    },
+    {
+      "id": "process:stainless",
+      "path": "docs/evidence/posco-reference/stainless.png",
+      "use": "process_concept",
+      "limitation": "공개 공정 개념 참조. 실제 치수·속도·현재 서비스 실행을 증명하지 않는다."
+    },
+    {
+      "id": "process:stainless-cold",
+      "path": "docs/evidence/posco-reference/stainless-cold.png",
+      "use": "process_concept",
+      "limitation": "공개 공정 개념 참조. 실제 치수·속도·현재 서비스 실행을 증명하지 않는다."
+    },
+    {
+      "id": "process:stainless-plate",
+      "path": "docs/evidence/posco-reference/stainless-plate.png",
+      "use": "process_concept",
+      "limitation": "공개 공정 개념 참조. 실제 치수·속도·현재 서비스 실행을 증명하지 않는다."
+    },
+    {
+      "id": "process:titanium",
+      "path": "docs/evidence/posco-reference/titanium.png",
+      "use": "process_concept",
+      "limitation": "공개 공정 개념 참조. 실제 치수·속도·현재 서비스 실행을 증명하지 않는다."
+    },
+    {
+      "id": "process:titanium-cold",
+      "path": "docs/evidence/posco-reference/titanium-cold.png",
+      "use": "process_concept",
+      "limitation": "공개 공정 개념 참조. 실제 치수·속도·현재 서비스 실행을 증명하지 않는다."
+    },
+    {
+      "id": "process:titanium-plate",
+      "path": "docs/evidence/posco-reference/titanium-plate.png",
+      "use": "process_concept",
+      "limitation": "공개 공정 개념 참조. 실제 치수·속도·현재 서비스 실행을 증명하지 않는다."
+    },
+    {
+      "id": "scope:process",
+      "path": "docs/FACTORY_PROCESS_REFERENCES.md",
+      "use": "process_concept",
+      "limitation": "승인된 20제품·입고/배송 합성 범위와 공개 자료의 경계를 설명한다. 이전 17데모를 최종 분모로 사용하지 않는다."
+    },
+    {
+      "id": "current:overview",
+      "path": ".omo/evidence/visual-realignment-20261106/integration/12-overview-fitted-final.png",
+      "use": "current_comparison",
+      "limitation": "과거 실제 화면 비교용. 새 소스·새 장면의 PASS 증거로 재사용하지 않는다."
+    },
+    {
+      "id": "current:hr",
+      "path": ".omo/evidence/visual-realignment-20261106/integration/09-hr-unobstructed-final.png",
+      "use": "current_comparison",
+      "limitation": "과거 실제 화면 비교용. 새 소스·새 장면의 PASS 증거로 재사용하지 않는다."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "silhouette",
+      "requirement": "모든 제품의 실제 kind/variant가 조감·근접에서 기능별 형상으로 구별된다.",
+      "reject": "이름만 다른 같은 상자 또는 무관한 roller fallback.",
+      "evidence": [
+        "same-run front/side/rear pixels",
+        "actual kind/variant node IDs"
+      ]
+    },
+    {
+      "id": "structure",
+      "requirement": "기초·프레임·기둥·트러스·작업축을 목적에 맞게 보존한다.",
+      "reject": "떠 있는 외피 또는 작업부 없는 hall.",
+      "evidence": [
+        "detail pixels",
+        "structural scene nodes"
+      ]
+    },
+    {
+      "id": "mechanism",
+      "requirement": "서버 phase와 실제 작업부·축·피벗이 대응한다. 고정 nozzle는 상태를 표시한다.",
+      "reject": "장식 왕복 또는 phase와 무관한 움직임.",
+      "evidence": [
+        "continuous full-cycle video",
+        "API phase and part matrices"
+      ]
+    },
+    {
+      "id": "support",
+      "requirement": "entry/work/exit/grip/load에서 소재 지지와 접촉 오차≤0.01m를 검증한다.",
+      "reject": "원점 일치만으로 지지를 인정하거나 받침 관통·공중부양.",
+      "evidence": [
+        "contact geometry normals and sockets",
+        "before/mid/after node matrices"
+      ]
+    },
+    {
+      "id": "materials",
+      "requirement": "밝은 바닥·청색 외피·노출 금속·선택·고온을 공통 token으로 구별한다.",
+      "reject": "검은 내부·과도한 glow·동일 plastic 또는 거울.",
+      "evidence": [
+        "same-lighting actual pixels",
+        "material parameters"
+      ]
+    },
+    {
+      "id": "handoff",
+      "requirement": "실제 인계 전/중/후 actor·소재·다음 작업점과 custody가 연속이다.",
+      "reject": "소재 순간이동·중복 보유 또는 빈차 소실.",
+      "evidence": [
+        "continuous handoff video",
+        "API custody and attachment IDs"
+      ]
+    },
+    {
+      "id": "close_readability",
+      "requirement": "작업 접점·가공 전후 형상·기구를 detail에서 읽는다.",
+      "reject": "선택 소재 물리 확대나 다른 공정 축소로 판독을 꾸밈.",
+      "evidence": [
+        "detail actual pixels",
+        "world dimensions mm/1000 and scale=1"
+      ]
+    },
+    {
+      "id": "three_angles",
+      "requirement": "동일 run/revision/bundle/source/sim_ms에서 front/side/rear를 확인한다.",
+      "reject": "한 reference 또는 overview를 세 번 제출.",
+      "evidence": [
+        "three actual views with stamps",
+        "per-view scene nodes"
+      ]
+    },
+    {
+      "id": "states",
+      "requirement": "normal/waiting/blocked/paused/resumed가 원인·pose·동일 연속 상태로 구별된다.",
+      "reject": "정상 영상만 제출하거나 blocked 중 작업.",
+      "evidence": [
+        "state API and pixels",
+        "pause/resume continuous video"
+      ]
+    },
+    {
+      "id": "single_material",
+      "requirement": "한 물리 단위의 현재 custody는 하나다. split/merge 시 lineage를 보존한다.",
+      "reject": "선택 preview·scene·차량에 같은 material 복제.",
+      "evidence": [
+        "material/version lineage",
+        "API and all matching scene nodes"
+      ]
+    },
+    {
+      "id": "same_world",
+      "requirement": "overview/stage/detail/follow/cutaway는 같은 root·run·소재·시간이다.",
+      "reject": "절개용 전시 설비 또는 별도 시계.",
+      "evidence": [
+        "world/frame source hashes",
+        "same-time identity and shell visibility"
+      ]
+    },
+    {
+      "id": "labels",
+      "requirement": "라벨·패널·control은 실제 기구·접점·소재·next target을 가리지 않는다.",
+      "reject": "callout으로 가려진 기구를 보였다고 주장.",
+      "evidence": [
+        "projected bounds and safe rect",
+        "actual pixels"
+      ]
+    },
+    {
+      "id": "transport_modes",
+      "requirement": "road/dispatch rail/hot-metal rail/conveyor/sea를 형상과 경계로 구별한다.",
+      "reject": "단일 teal 선으로 수단 혼합.",
+      "evidence": [
+        "route/vehicle IDs and nodes",
+        "mode-specific actual video"
+      ]
+    },
+    {
+      "id": "identity_lod",
+      "requirement": "3LOD 전환에서 entity/variant/attachment/socket/sim_ms/selection을 보존한다.",
+      "reject": "먼 공정만 기능 생략·hook 소실·대표 제품만 고품질.",
+      "evidence": [
+        "LOD transition video",
+        "identity/socket matrices"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "requirement": "색+glyph+문구, 표 동등정보, keyboard/focus와 reduced motion을 유지한다.",
+      "reject": "색 전용 장애·드래그 전용 이동·작은 소재에 업무정보 종속.",
+      "evidence": [
+        "keyboard trace and actual pixels",
+        "table and reduced-motion state parity"
+      ]
+    },
+    {
+      "id": "camera_readability",
+      "requirement": "1080p overview의 모든 zone/선택ID, stage의 actor/material/next, detail의 contact/shape/parts가 safe rect 안에 보인다.",
+      "reject": "next target 가림·패널에 잘림·물리 scale 조작.",
+      "evidence": [
+        "1920x1080 and 390x844 actual pixels",
+        "camera and projected bounds",
+        "independent Task6 pixel review"
+      ]
+    }
+  ],
+  "storyboards": [
+    {
+      "id": "overview",
+      "product_ids": [
+        "slab",
+        "bloom",
+        "billet",
+        "hr",
+        "plate",
+        "wire",
+        "cr",
+        "gi",
+        "ga",
+        "hgi",
+        "eg",
+        "go",
+        "ngo",
+        "sts-hr",
+        "sts-cr",
+        "sts-plate",
+        "ti-hr",
+        "ti-cr",
+        "ti-sheet",
+        "ti-plate"
+      ],
+      "variant_ids": [
+        "variant:blast_furnace:BF-A",
+        "variant:furnace:CS-HR-02"
+      ],
+      "reference_ids": [
+        "ware:01",
+        "mockup:A",
+        "mockup:B",
+        "scope:process",
+        "current:overview"
+      ],
+      "beats": [
+        {
+          "phase": "before",
+          "actor": "원료 하역기·yard crane·대기 fleet",
+          "material": "선택 입고 lot 한 단위, 원료/구입재 형태",
+          "next_target": "해당 lot의 실제 receiving 또는 원료장 작업점",
+          "action": "전 구역과 raw/product berth 및 선택 ID를 조감 fit",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: 전 구역과 raw/product berth 및 선택 ID를 조감 fit",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: 입고 검사 미승인 또는 점유된 하역점",
+          "camera": {
+            "target": "전체 공장 world bounds + selected ID marker",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "ware:01",
+            "mockup:A",
+            "mockup:B",
+            "scope:process",
+            "current:overview"
+          ]
+        },
+        {
+          "phase": "work",
+          "actor": "선택 lot를 현재 처리하는 실제 설비·운반 주체",
+          "material": "같은 material/version 또는 명시 lineage child",
+          "next_target": "현재 route의 다음 실제 work port",
+          "action": "구역 맥락을 유지하며 현재 주체와 다음 작업점 방향을 읽기",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: 구역 맥락을 유지하며 현재 주체와 다음 작업점 방향을 읽기",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: 실제 phase 정지 및 다음 작업점 점유 원인",
+          "camera": {
+            "target": "전체 zone bounds + current selected anchor",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "ware:01",
+            "mockup:A",
+            "mockup:B",
+            "scope:process",
+            "current:overview"
+          ]
+        },
+        {
+          "phase": "after",
+          "actor": "검사·포장·warehouse·선택 배송 fleet",
+          "material": "품질 해제된 완제품 또는 지정 반제품",
+          "next_target": "선택된 ROAD/RAIL/SEA leg의 고객 인수점",
+          "action": "전역 위치와 출하 수단을 유지하며 같은 ID를 추적",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: 전역 위치와 출하 수단을 유지하며 같은 ID를 추적",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: 품질 HOLD 또는 고객 하역 예약 대기",
+          "camera": {
+            "target": "동일 world bounds + selected delivery anchor",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "ware:01",
+            "mockup:A",
+            "mockup:B",
+            "scope:process",
+            "current:overview"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hr",
+      "product_ids": [
+        "slab",
+        "bloom",
+        "billet",
+        "hr",
+        "plate",
+        "wire"
+      ],
+      "variant_ids": [
+        "variant:roughing:CS-HR-03",
+        "variant:coiler:CS-HR-06"
+      ],
+      "reference_ids": [
+        "mockup:C",
+        "process:hot-rolled",
+        "process:plate",
+        "process:wire-rod",
+        "scope:process",
+        "current:hr"
+      ],
+      "beats": [
+        {
+          "phase": "before",
+          "actor": "slab carrier/yard crane와 가열로 장입 기구",
+          "material": "실제 두께의 slab; bloom/billet는 각 caster 출력 형태",
+          "next_target": "가열로 entry support/장입 socket",
+          "action": "cradle에서 entry roller로 접근·정렬, 한 custody 유지",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: cradle에서 entry roller로 접근·정렬, 한 custody 유지",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: entry 점유 또는 가열 조건 미충족",
+          "camera": {
+            "target": "slab·장입 기구·furnace entry를 동시에 fit",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "mockup:C",
+            "process:hot-rolled",
+            "process:plate",
+            "process:wire-rod",
+            "scope:process",
+            "current:hr"
+          ]
+        },
+        {
+          "phase": "work",
+          "actor": "roughing/finishing stand의 work rolls·guides·headers",
+          "material": "서버 형상 version에 따른 길어진 strip/plate 또는 wire",
+          "next_target": "냉각 support 뒤 coiler mandrel/plate bed/laying head",
+          "action": "실제 bite·진행과 냉각/권취 접점, 각 제품의 다른 출측 표현",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: 실제 bite·진행과 냉각/권취 접점, 각 제품의 다른 출측 표현",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: 출측 점유 또는 stand 고장; roll과 소재 정지",
+          "camera": {
+            "target": "roll bite·소재 전후 support·다음 냉각/권취점 fit",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "mockup:C",
+            "process:hot-rolled",
+            "process:plate",
+            "process:wire-rod",
+            "scope:process",
+            "current:hr"
+          ]
+        },
+        {
+          "phase": "after",
+          "actor": "coiler wrapper/coil car 또는 plate/wire 인계 기구",
+          "material": "지지된 coil/plate/wire; 반제품 판매는 cut slab/bloom/billet",
+          "next_target": "정정/품질 검사 receiving support 또는 후공정 entry",
+          "action": "grip→lift→운반→lower→release; 같은 lineage 계승",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: grip→lift→운반→lower→release; 같은 lineage 계승",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: 품질 대기 또는 받는 cradle 점유",
+          "camera": {
+            "target": "handoff 접점과 outfeed·다음 receiving point fit",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "mockup:C",
+            "process:hot-rolled",
+            "process:plate",
+            "process:wire-rod",
+            "scope:process",
+            "current:hr"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finishing",
+      "product_ids": [
+        "cr",
+        "gi",
+        "ga",
+        "hgi",
+        "eg",
+        "go",
+        "ngo"
+      ],
+      "variant_ids": [
+        "variant:uncoiler:CS-CR-02",
+        "variant:galvanizing:CS-GI-05"
+      ],
+      "reference_ids": [
+        "ware:06",
+        "process:cold-rolled",
+        "process:coated",
+        "process:electrogalvanized",
+        "process:electrical",
+        "process:electrical-non-oriented",
+        "scope:process"
+      ],
+      "beats": [
+        {
+          "phase": "before",
+          "actor": "coil car·uncoiler mandrel·pinch roll",
+          "material": "실제 mm/1000 thin strip와 지지된 입측 coil; HGI는 HR 기재",
+          "next_target": "welder/looper/해당 전처리의 실제 entry nip",
+          "action": "coil 안착→mandrel 고정→풀림; 얇아도 scale=1 유지",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: coil 안착→mandrel 고정→풀림; 얇아도 scale=1 유지",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: mandrel 미체결 또는 다음 nip 점유",
+          "camera": {
+            "target": "uncoiler·strip·다음 nip을 stage fit, detail로 실제 두께 확인",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "ware:06",
+            "process:cold-rolled",
+            "process:coated",
+            "process:electrogalvanized",
+            "process:electrical",
+            "process:electrical-non-oriented",
+            "scope:process"
+          ]
+        },
+        {
+          "phase": "work",
+          "actor": "해당 bath submerged rolls/stand/Air Knife/annealing 기구",
+          "material": "끊김 없는 실제 strip path; bath 진입·출측 지지",
+          "next_target": "GA의 합금화→냉각, GI/HGI의 해당 냉각; EG cell 후처리; GO/NGO 각 지정 소둔/절연",
+          "action": "submerged 경로와 nozzle gas wiping를 고정기구 상태로 표시; GO bell·자구처리 구분",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: submerged 경로와 nozzle gas wiping를 고정기구 상태로 표시; GO bell·자구처리 구분",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: bath 자격·품질 HOLD·downstream 점유, 장식 왕복 금지",
+          "camera": {
+            "target": "strip·실제 처리부·다음 roller를 동시에 fit; roof shell만 절개",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "ware:06",
+            "process:cold-rolled",
+            "process:coated",
+            "process:electrogalvanized",
+            "process:electrical",
+            "process:electrical-non-oriented",
+            "scope:process"
+          ]
+        },
+        {
+          "phase": "after",
+          "actor": "exit shear·rewinder·coil car·검사 probe",
+          "material": "coil 단위/절단 child와 실제 형상 version",
+          "next_target": "해당 품질/격리/포장 또는 후공정 entry support",
+          "action": "절단·권취·인계 시 parent 소비와 child 출현 시각을 대조",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: 절단·권취·인계 시 parent 소비와 child 출현 시각을 대조",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: 검사 미해제 또는 포장 queue",
+          "camera": {
+            "target": "출측 nip/coil cradle·소재·다음 probe를 fit",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "ware:06",
+            "process:cold-rolled",
+            "process:coated",
+            "process:electrogalvanized",
+            "process:electrical",
+            "process:electrical-non-oriented",
+            "scope:process"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sts-ti",
+      "product_ids": [
+        "sts-hr",
+        "sts-cr",
+        "sts-plate",
+        "ti-hr",
+        "ti-cr",
+        "ti-sheet",
+        "ti-plate"
+      ],
+      "variant_ids": [
+        "variant:cold_mill:STS-CR-03",
+        "variant:vacuum_annealing:TI-CR-05"
+      ],
+      "reference_ids": [
+        "process:stainless",
+        "process:stainless-cold",
+        "process:stainless-plate",
+        "process:titanium",
+        "process:titanium-cold",
+        "process:titanium-plate",
+        "scope:process"
+      ],
+      "beats": [
+        {
+          "phase": "before",
+          "actor": "STS EAF/AOD/caster 또는 Ti forge press/anvil/manipulator",
+          "material": "STS melt/slab; Ti는 실제 구매 ingot부터 시작",
+          "next_target": "STS hot rolling 또는 Ti forging→rolling entry support",
+          "action": "각 route의 실제 상류 투입과 작업부, Ti 외부 조달 경계를 표시",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: 각 route의 실제 상류 투입과 작업부, Ti 외부 조달 경계를 표시",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: 투입 미입고·검사 HOLD 또는 다음 작업부 점유",
+          "camera": {
+            "target": "해당 actor·투입 소재·다음 work port fit",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "process:stainless",
+            "process:stainless-cold",
+            "process:stainless-plate",
+            "process:titanium",
+            "process:titanium-cold",
+            "process:titanium-plate",
+            "scope:process"
+          ]
+        },
+        {
+          "phase": "work",
+          "actor": "STS CAF/HAPL/CAPL·shot blasting; Ti cold stand/VAF/TLL",
+          "material": "STS strip/plate 또는 Ti coil/plate, 실제 형상과 지지",
+          "next_target": "STS temper/TLL/STL; Ti TLL coil 또는 STL skelp 또는 SHL sheet 분기",
+          "action": "route가 선택한 기구와 branch를 표시하고 STS/Ti를 같은 상자로 대체하지 않음",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: route가 선택한 기구와 branch를 표시하고 STS/Ti를 같은 상자로 대체하지 않음",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: VAF/HAPL 미자격 또는 다음 receiving support 점유",
+          "camera": {
+            "target": "실제 처리부·지지면·선택 branch의 next target fit",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "process:stainless",
+            "process:stainless-cold",
+            "process:stainless-plate",
+            "process:titanium",
+            "process:titanium-cold",
+            "process:titanium-plate",
+            "scope:process"
+          ]
+        },
+        {
+          "phase": "after",
+          "actor": "TLL/STL/SHL의 해당 shear·leveler·권취·grip",
+          "material": "ti-cr coil, ti-sheet sheet, sts coil/plate 및 ti-plate",
+          "next_target": "품질 probe·격리 cradle·포장/창고 support",
+          "action": "코일 잔류 또는 절단 sheet/skelp child 인계를 구분; STL→SHL 강제 금지",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: 코일 잔류 또는 절단 sheet/skelp child 인계를 구분; STL→SHL 강제 금지",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: 검사 HOLD 또는 스택 받침 점유",
+          "camera": {
+            "target": "출력 형태·접점·다음 품질/포장점 fit",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "process:stainless",
+            "process:stainless-cold",
+            "process:stainless-plate",
+            "process:titanium",
+            "process:titanium-cold",
+            "process:titanium-plate",
+            "scope:process"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "receipt",
+      "product_ids": [
+        "slab",
+        "bloom",
+        "billet",
+        "hr",
+        "plate",
+        "wire",
+        "cr",
+        "gi",
+        "ga",
+        "hgi",
+        "eg",
+        "go",
+        "ngo",
+        "sts-hr",
+        "sts-cr",
+        "sts-plate",
+        "ti-hr",
+        "ti-cr",
+        "ti-sheet",
+        "ti-plate"
+      ],
+      "variant_ids": [
+        "variant:fleet:truck:dump",
+        "variant:campus:receiving-cradle:coil"
+      ],
+      "reference_ids": [
+        "ware:01",
+        "ware:06",
+        "ware:18",
+        "mockup:B",
+        "scope:process"
+      ],
+      "beats": [
+        {
+          "phase": "before",
+          "actor": "원료선 unloader 또는 입고 truck/rail/crane",
+          "material": "ORE/COAL/LIMESTONE/NICKEL_ORE/SCRAP 또는 구매 ingot/slab/bloom/billet/coil",
+          "next_target": "raw berth 또는 계량·검수 대기점",
+          "action": "수단별 실제 도착·정차, 빈차·적재차와 대기장 경계 구별",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: 수단별 실제 도착·정차, 빈차·적재차와 대기장 경계 구별",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: berth 점유 또는 계량/검수 대기",
+          "camera": {
+            "target": "실제 도착 actor·적재 material·대기점 fit",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "ware:01",
+            "ware:06",
+            "ware:18",
+            "mockup:B",
+            "scope:process"
+          ]
+        },
+        {
+          "phase": "work",
+          "actor": "grab/hoist 또는 crane/lift와 받는 hopper/cradle",
+          "material": "같은 receipt lot; coil/slab/bulk마다 적절한 grip/support",
+          "next_target": "원료장/belt 또는 구매재 warehouse receiving support",
+          "action": "검수·계량 후 실제 lift/dump/lower/release와 custody 전이",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: 검수·계량 후 실제 lift/dump/lower/release와 custody 전이",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: 검수 부적합·overload·receiving support 점유",
+          "camera": {
+            "target": "하역 접점·material·다음 support를 fit",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "ware:01",
+            "ware:06",
+            "ware:18",
+            "mockup:B",
+            "scope:process"
+          ]
+        },
+        {
+          "phase": "after",
+          "actor": "stacker/reclaimer/conveyor 또는 내부 carrier",
+          "material": "한 현재 위치의 승인된 stock lot",
+          "next_target": "실제 제조 entry 또는 원료 feed work port",
+          "action": "입고 stock 등록과 같은 소재 이동, 하역 fleet 빈차 복귀",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: 입고 stock 등록과 같은 소재 이동, 하역 fleet 빈차 복귀",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: 품질 격리·downstream 점유 또는 배차 대기",
+          "camera": {
+            "target": "등록된 stock·운반 actor·다음 제조 entry fit",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "ware:01",
+            "ware:06",
+            "ware:18",
+            "mockup:B",
+            "scope:process"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dispatch",
+      "product_ids": [
+        "slab",
+        "bloom",
+        "billet",
+        "hr",
+        "plate",
+        "wire",
+        "cr",
+        "gi",
+        "ga",
+        "hgi",
+        "eg",
+        "go",
+        "ngo",
+        "sts-hr",
+        "sts-cr",
+        "sts-plate",
+        "ti-hr",
+        "ti-cr",
+        "ti-sheet",
+        "ti-plate"
+      ],
+      "variant_ids": [
+        "variant:fleet:railcar:coil",
+        "variant:fleet:crane:port"
+      ],
+      "reference_ids": [
+        "ware:08",
+        "ware:18",
+        "mockup:B",
+        "scope:process"
+      ],
+      "beats": [
+        {
+          "phase": "before",
+          "actor": "검사 probe·strap/wrapper·warehouse crane와 배차 fleet",
+          "material": "품질 해제된 완제품/반제품 한 dispatch allocation",
+          "next_target": "선택 ROAD 적재대/RAIL wagon/SEA product berth",
+          "action": "검사→포장→창고→배차 대기, 실제 cradle/dunnage와 leg 구분",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: 검사→포장→창고→배차 대기, 실제 cradle/dunnage와 leg 구분",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: HOLD·미포장·fleet/적재대 점유",
+          "camera": {
+            "target": "material·포장/적재 actor·선택 leg receiving point fit",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "ware:08",
+            "ware:18",
+            "mockup:B",
+            "scope:process"
+          ]
+        },
+        {
+          "phase": "work",
+          "actor": "ROAD crane/flatbed와 결박; RAIL shunter/wagon; SEA port crane/ship hold",
+          "material": "실제 적재·결박된 coil/slab/plate/wire, 복제 없는 custody",
+          "next_target": "ROAD weigh/gate; RAIL reserved block; SEA 항로와 양하 berth",
+          "action": "각 mode의 상차·결박/편성·선적 survey 후 실제 이동",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: 각 mode의 상차·결박/편성·선적 survey 후 실제 이동",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: 미결박·rail block 점유·berth wait; 현재 위치와 원인 유지",
+          "camera": {
+            "target": "상차 접점·하중 support·다음 실제 leg 경계 fit",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "ware:08",
+            "ware:18",
+            "mockup:B",
+            "scope:process"
+          ]
+        },
+        {
+          "phase": "after",
+          "actor": "고객 하역 crane/forklift 또는 도착 terminal/last-mile fleet",
+          "material": "같은 lineage의 인도 물량과 actual customer custody",
+          "next_target": "고객 인수 support; fleet는 실제 빈차 귀환/대기점",
+          "action": "고객 하역→검수 인수→물량/KPI 반영, 선택 mode만 실행",
+          "normal": "서버가 확인한 phase/pose/custody와 일치: 고객 하역→검수 인수→물량/KPI 반영, 선택 mode만 실행",
+          "blocked": "실제 위치·받침·attachment를 유지하고 경고 glyph+원인 문구: 고객 인수 거절/하역 점유; 미인수 물량 fulfilled 금지",
+          "camera": {
+            "target": "고객 접점·material·귀환 actor/다음 대기점 fit",
+            "views": [
+              "overview",
+              "stage",
+              "detail"
+            ],
+            "safe_area": "exclude_panels_and_controls",
+            "occlusion": "fit_then_orbit_then_same_roof_cutaway_no_hidden_work",
+            "overview": "all_zones_and_selected_id_marker",
+            "stage": "actor_material_next_target_together",
+            "detail": "contact_shape_and_working_parts"
+          },
+          "reference_ids": [
+            "ware:08",
+            "ware:18",
+            "mockup:B",
+            "scope:process"
+          ]
+        }
+      ]
+    }
+  ]
+}

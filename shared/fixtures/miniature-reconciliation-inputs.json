@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "draft": {
+    "origin": "history",
+    "path": ".artifacts/runs/69a0430a-6e56-4ce4-b867-6f16a037f696/evidence/unadmitted-miniature-candidate.json",
+    "sha256": "9adb987376a3b109370d4cd853e966e2917b133e4392ae8b058872ec6be05fd2"
+  },
+  "registry": {
+    "origin": "current",
+    "path": "shared/coverage-registry.json",
+    "sha256": "dfa74e9047745b4cdef2e51ca98a728e7cd0af27bf9c6a074b2662ab2755cbef"
+  },
+  "report": {
+    "origin": "history",
+    "path": ".artifacts/runs/d3e3a1ad-b275-428a-8b27-78007a978db7/evidence/ladle-transfer-source/source-geometry.json",
+    "sha256": "91ee4eb794653d15deb59f886dfaea50a707450a942fea9dbef4dede566cddec"
+  },
+  "manifest": {
+    "origin": "history",
+    "path": ".artifacts/runs/c1e2f34b-c387-450d-ba4f-e10a2bef6a45/evidence/change-manifest.json",
+    "sha256": "4e05f55d132db687da6861e63c19c5b70a21ac2ef6327cc493497a122f159e27"
+  },
+  "approval": {
+    "origin": "history",
+    "path": ".artifacts/runs/ce560c4e-38b6-46e5-9fc5-2f37d50c0855/evidence/AdversarialVerify.json",
+    "sha256": "d86d7daa5f761b96326eebc21da43ff4517e9926d15f16610257df5c439fa814"
+  },
+  "legacy": {
+    "origin": "history",
+    "path": ".artifacts/runs/c0e14cd1-e8f3-4801-b88d-bacc2919e76f/evidence/hardware-contact-matrix.json",
+    "sha256": "0bd71345ef4ffb2cc80f8bd08ba5dffe77a6584b2fb053f72f0310c6a1056ce6"
+  },
+  "legacy_world": {
+    "origin": "current",
+    "path": "shared/factory-world-v2.json",
+    "sha256": "d2b9ab5afdb064f4f22da193c806ded0af43a2110f815d2ac4b9213b6411562b"
+  },
+  "alignments": [
+    {
+      "owner_id": "CAST-BILLET",
+      "receiver_id": "CAST-BILLET",
+      "asset_sha256": "bc0391a39108f37c2ca8c2c407504cb425f2caf3267ecf2e06cdc129139a716c",
+      "owner_from_receiver_root": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "yaw_rad": 0
+      },
+      "units": "m",
+      "physical_scale": 1,
+      "role": "liquid_receiver"
+    },
+    {
+      "owner_id": "CAST-BLOOM",
+      "receiver_id": "CAST-BLOOM",
+      "asset_sha256": "3918e1eb189710a78869dd7a0d4871d85f634b9f3859a12dda82088a156908d5",
+      "owner_from_receiver_root": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "yaw_rad": 0
+      },
+      "units": "m",
+      "physical_scale": 1,
+      "role": "liquid_receiver"
+    },
+    {
+      "owner_id": "CAST-SLAB",
+      "receiver_id": "CAST-SLAB",
+      "asset_sha256": "f8d3b441675e515595f747bb56cde0a8c9f8e071f90b0743d3d4ee751b6f1909",
+      "owner_from_receiver_root": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "yaw_rad": 0
+      },
+      "units": "m",
+      "physical_scale": 1,
+      "role": "liquid_receiver"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task10 후보 원본 검사</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #192330; background: #eef1f4; }
+    body { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    canvas, img { display: block; max-width: 100%; height: auto; border: 1px solid #8996a4; }
+    [hidden] { display: none; }
+    #status { padding: 8px 0; font-weight: 600; }
+    #summary { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>Task10 후보 원본 검사</h1>
+  <p>실제 GLB 제작 검사입니다. 기존 EAF/AOD 4개는 원본 클립을 각각 관측하고, 56개 정적 후보는 지원된 자세를 유지합니다. 클립 관측은 재료 흐름·장입·전체 사이클·운영 승인과 별개입니다.</p>
+  <div id="status" role="status">검사기 준비 중</div>
+  <canvas id="render" width="320" height="216" aria-label="실제 후보 GLB"></canvas>
+  <canvas id="sheet" width="960" height="744" aria-label="LOD별 세 방향 실제 렌더 모음"></canvas>
+  <p id="motion-scope">원본 클립 관측 전입니다. 장입·물질 흐름·운영 순서를 합성하지 않습니다.</p>
+  <label for="authored-selection">독립 원본 클립 / LOD</label>
+  <select id="authored-selection" disabled></select>
+  <img id="authored-sheet" alt="실제 원본 클립의 시작·중간 키프레임·끝·유지·초기화 관측" hidden>
+  <pre id="summary"></pre>
+  <script type="module" src="./viewer.ts"></script>
+</body>
+</html>

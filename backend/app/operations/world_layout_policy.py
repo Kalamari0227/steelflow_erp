@@ -4,6 +4,14 @@ These IDs transcribe the approved source branches and recipe entry table. They
 are not learned from candidate coordinates or candidate coverage counts.
 """
 from typing import Final
+from app.operations.world_types import Mode
+
+REQUIRED_CONNECTION_MODES: Final[dict[tuple[str, str], Mode]] = {
+    ('BF-A', 'BOF-A'): 'hot_metal', ('BOF-A', 'LF-A'): 'ladle',
+    ('LF-A', 'CAST-SLAB'): 'ladle', ('LF-A', 'CAST-BLOOM'): 'ladle',
+    ('LF-A', 'CAST-BILLET'): 'ladle', ('ORE-SOURCE', 'CHARGE-A'): 'conveyor',
+    ('SHIP', 'CUSTOMER'): 'sea',
+}
 
 RECEIPT_ENTRIES: Final = {
     'ORE': ('CHARGE-A',), 'COAL': ('CHARGE-A',), 'LIMESTONE': ('CHARGE-A',),

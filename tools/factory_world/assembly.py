@@ -9,9 +9,14 @@ from tools.factory_world.coverage import add_coverage
 from tools.factory_world.scope_paths import scope_coverage
 from tools.factory_world.raw_materials import make_raw_conveyor
 from tools.factory_world.crossings import register_crossings
+from app.operations.world_types import require
 
 
-def assemble(root: Path) -> FactoryWorld:
+def assemble(root: Path, profile: str = 'factory-world-v2') -> FactoryWorld:
+    require(profile in ('factory-world-v2', 'miniature-world-v1'), 'layout_profile', profile)
+    if profile == 'miniature-world-v1':
+        from tools.factory_world.miniature_layout import assemble_miniature
+        return assemble_miniature(root)
     b=Builder()
     for line in lines(): make_hall(b,line)
     make_logistics(b)

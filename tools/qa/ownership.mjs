@@ -1,10 +1,93 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { realpathSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, basename, resolve, join } from 'node:path';
+import { realpathSync, lstatSync, mkdirSync, readFileSync, writeFileSync, fstatSync, readSync, closeSync } from 'node:fs';
+import { dirname, basename, resolve, join, relative, isAbsolute } from 'node:path';
 import { createServer } from 'node:net';
 import { execFileSync } from 'node:child_process';
 
-export const protectedPorts = Object.freeze([8000, 4173, 8002, 4175]);
+export const protectedPorts = Object.freeze([4180, 8180, 8000, 4173, 8002, 4175]);
+
+export class QaStorageOwnershipError extends Error {
+  constructor(message) { super(`QA storage ownership refused: ${message}`); this.name = 'QaStorageOwnershipError'; }
+}
+
+/** Authenticate the wrapper by its real directories, live ancestor and actual command. */
+export function managedStorageRun(root, env = process.env) {
+  if (env.STEELFLOW_STORAGE_WITNESS_FD !== '3') throw new QaStorageOwnershipError('live wrapper allocation descriptor is required');
+  let witness;
+  try {
+    const stat = fstatSync(3);
+    if (!stat.isFile() || stat.nlink !== 0 || stat.size < 1 || stat.size > 4096) throw new QaStorageOwnershipError('invalid allocation descriptor source');
+    const bytes = Buffer.alloc(4097);
+    const length = readSync(3, bytes, 0, bytes.length, null);
+    if (length !== stat.size) throw new QaStorageOwnershipError('allocation descriptor is exhausted or malformed');
+    witness = JSON.parse(bytes.subarray(0, length).toString('utf8'));
+    const keys = Object.keys(witness).sort().join(',');
+    if (witness?.version !== 1 || !['allocatedRoot,ownerPid,runId,version', 'allocatedRoot,ipcCleanupDelegation,ownerPid,runId,version'].includes(keys)
+        || witness.ipcCleanupDelegation !== undefined && witness.ipcCleanupDelegation !== 'owned-chrome-r7') throw new QaStorageOwnershipError('unknown allocation descriptor');
+  } catch (error) {
+    if (error instanceof QaStorageOwnershipError) throw error;
+    throw new QaStorageOwnershipError(`allocation descriptor could not be read: ${error instanceof Error ? error.message : String(error)}`);
+  } finally {
+    try { closeSync(3); } catch (error) { if (error.code !== 'EBADF') throw error; }
+  }
+  const evidence = dirname(env.ASSET_LOADER_EVIDENCE_ROOT ?? '');
+  const run = dirname(evidence);
+  const id = basename(run);
+  if (witness.allocatedRoot !== run || witness.runId !== id) throw new QaStorageOwnershipError('environment does not match the actual wrapper allocation');
+  if (!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id)
+      || run !== join(resolve(root), '.artifacts', 'runs', id)
+      || evidence !== join(run, 'evidence')
+      || env.ASSET_LOADER_EVIDENCE_ROOT !== join(evidence, 'asset-loader')
+      || env.TMPDIR !== join(run, 'runtime')) throw new QaStorageOwnershipError('wrapper-assigned evidence and runtime are required');
+  const markerPath = join(run, 'storage-run.json');
+  for (const directory of [root, run, evidence, env.TMPDIR]) {
+    assertNoSymlink(directory);
+    if (realpathSync(directory) !== resolve(directory) || !lstatSync(directory).isDirectory()) throw new QaStorageOwnershipError('managed directories must be canonical');
+  }
+  assertNoSymlink(markerPath);
+  const stat = lstatSync(markerPath);
+  if (!stat.isFile() || stat.nlink !== 1) throw new QaStorageOwnershipError('unsafe wrapper marker');
+  const marker = JSON.parse(readFileSync(markerPath, 'utf8'));
+  if (marker.ownerPid !== witness.ownerPid) throw new QaStorageOwnershipError('marker does not match the allocation owner');
+  if (marker.version !== 1 || marker.runId !== id || marker.category !== 'manual'
+      || marker.status !== 'running' || marker.finishedAt !== null || marker.exitCode !== null || marker.signal !== null
+      || !Number.isSafeInteger(marker.ownerPid) || marker.ownerPid <= 0
+      || !Number.isFinite(Date.parse(marker.startedAt)) || Date.parse(marker.startedAt) > Date.now()
+      || !Array.isArray(marker.command) || marker.command.length === 0
+      || marker.command.some(part => typeof part !== 'string' || !part)) throw new QaStorageOwnershipError('invalid or completed manual wrapper marker');
+  let census;
+  try { census = execFileSync('/bin/ps', ['-axo', 'pid=,ppid=,command='], { encoding: 'utf8', timeout: 1000, maxBuffer: 2 * 1024 * 1024, detached: true, killSignal: 'SIGKILL' }); }
+  catch (error) { throw new QaStorageOwnershipError(`prelaunch process inspection failed: ${error.code ?? error.signal ?? error.status}`); }
+  const processes = census.trim().split('\n').map(line => {
+    const match = line.trim().match(/^(\d+)\s+(\d+)\s+(.*)$/);
+    return match ? { pid: Number(match[1]), parent: Number(match[2]), command: match[3] } : null;
+  }).filter(Boolean);
+  let cursor = process.ppid;
+  const visited = new Set();
+  while (cursor > 1 && cursor !== marker.ownerPid && !visited.has(cursor)) {
+    visited.add(cursor);
+    cursor = processes.find(entry => entry.pid === cursor)?.parent ?? 0;
+  }
+  const owner = processes.find(entry => entry.pid === marker.ownerPid);
+  const wrapper = owner?.command.match(/(?:^|\s)(\S*scripts\/storage\.mjs)\s+run\s+--category\s+manual\s+--\s+(.*)$/);
+  if (cursor !== marker.ownerPid || !wrapper || resolve(root, wrapper[1]) !== join(resolve(root), 'scripts/storage.mjs')
+      || wrapper[2] !== marker.command.join(' ')) throw new QaStorageOwnershipError('marker must match the live ancestor wrapper command');
+  process.kill(marker.ownerPid, 0);
+  const ipcCleanupDelegated = witness.ipcCleanupDelegation === 'owned-chrome-r7';
+  if (ipcCleanupDelegated && (marker.ipcCleanupDelegation !== witness.ipcCleanupDelegation || resolve(root, marker.command[1] ?? '') !== join(resolve(root), 'tools/qa/run.mjs')
+      || marker.command[2] !== 'browser' || resolve(process.argv[1] ?? '') !== join(resolve(root), 'tools/qa/run.mjs') || process.argv[2] !== 'browser'
+      || JSON.stringify(marker.command.slice(2)) !== JSON.stringify(process.argv.slice(2)))) throw new QaStorageOwnershipError('IPC cleanup capability does not match this authenticated browser command');
+  return Object.freeze({ id, directory: run, evidence, runtime: env.TMPDIR, ownerPid: marker.ownerPid, marker, ipcCleanupDelegated });
+}
+
+export function resolveManagedEvidence(storage, key) {
+  if (typeof key !== 'string' || !key || isAbsolute(key) || key.includes('\\')
+      || key.split('/').some(part => !part || part === '.' || part === '..')) throw new QaStorageOwnershipError('evidence must be a relative task/scenario key without traversal');
+  const target = resolve(storage.evidence, key);
+  if (relative(storage.evidence, target).startsWith('..')) throw new QaStorageOwnershipError('evidence escaped the owned root');
+  assertFreshEvidenceDirectory(target);
+  return target;
+}
 
 export function assertNoSymlink(path) {
   for (let cursor = resolve(path); ; cursor = dirname(cursor)) {

@@ -1,0 +1,62 @@
+.storyboard-page {
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--story-text);
+  background: var(--story-background);
+  font: 14px/1.5 var(--story-font);
+}
+.storyboard-page * { box-sizing: border-box; }
+.storyboard-header { display: flex; align-items: center; gap: 16px; padding: 8px 16px; border-bottom: 1px solid var(--story-border); }
+.storyboard-header strong { font-size: 20px; color: var(--story-shedBlue); }
+.storyboard-header span { color: var(--story-mutedText); }
+.storyboard-notice { margin: 0; padding: 8px 16px; color: var(--story-mutedText); }
+#storyboard-root { flex: 1; min-height: 0; }
+#storyboard-fingerprint { padding: 8px 16px; font-size: 12px; color: var(--story-mutedText); overflow-wrap: anywhere; }
+.storyboard-page #error:empty { display: none; }
+.storyboard-page #error { margin: 0; padding: 8px 16px; color: var(--story-blocked); }
+.miniature-composition { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.miniature-view-controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 16px 16px; }
+.miniature-view-controls button {
+  font: inherit; padding: 8px 16px; min-height: 44px; border: 1px solid var(--story-border); border-radius: 8px;
+  background: var(--story-surface); color: var(--story-text); cursor: pointer;
+}
+.miniature-view-controls button[aria-pressed="true"] { background: var(--story-focus); border-color: var(--story-focus); color: white; font-weight: 600; }
+.miniature-view-controls button:focus-visible { outline: 3px solid var(--story-focus); outline-offset: 3px; }
+.miniature-view-controls button:hover { border-color: var(--story-focus); }
+.miniature-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 248px; gap: 16px; padding: 0 16px; min-height: 0; }
+.miniature-stage { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.miniature-canvas { position: relative; overflow: hidden; min-height: 0; border-radius: 8px; flex: 1; }
+.miniature-canvas canvas { display: block; width: 100%; height: 100%; }
+.miniature-status { margin: 0; padding-top: 8px; color: var(--story-mutedText); }
+.miniature-selected-marker { position: absolute; transform: translate(-50%, -100%); font-weight: 600; font-size: 14px; color: var(--story-selectionAmber); pointer-events: none; }
+.miniature-selected-point { position: absolute; transform: translate(-50%, -50%); width: 12px; height: 12px; border: 2px solid var(--story-selectionAmber); border-radius: 50%; pointer-events: none; }
+.miniature-role-key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 0; color: var(--story-text); font-size: 12px; font-weight: 600; text-align: center; }
+.miniature-role-key[hidden] { display: none; }
+.miniature-leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.miniature-leaders line { stroke: var(--story-mutedText); stroke-width: 1; stroke-dasharray: 3 4; opacity: .65; }
+.miniature-leaders circle { fill: none; stroke: var(--story-focus); stroke-width: 2; }
+.miniature-zone-label { position: absolute; transform: translate(-50%, -100%); font-size: 12px; color: var(--story-mutedText); pointer-events: none; white-space: nowrap; }
+.miniature-blocked { color: var(--story-blocked); }
+.miniature-passport { border-left: 1px solid var(--story-border); padding: 0 16px 16px; overflow-y: auto; min-width: 0; }
+.miniature-passport h2 { margin: 0; font-size: 20px; }
+.miniature-id { margin: 8px 0 16px; color: var(--story-selectionAmber); font-weight: 600; overflow-wrap: anywhere; }
+.miniature-passport dl { margin: 0; }
+.miniature-passport dt { margin-top: 16px; color: var(--story-mutedText); }
+.miniature-passport dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.miniature-story { margin: 24px 0 0; }
+@media (max-width: 1480px) {
+  .storyboard-page { height: auto; min-height: 100dvh; }
+  .miniature-composition { height: auto; }
+  .miniature-workspace { grid-template-columns: minmax(0, 1fr); }
+  .miniature-canvas { height: 520px; flex: none; }
+  .miniature-passport { border-left: 0; border-top: 1px solid var(--story-border); padding: 16px 0; overflow: visible; }
+  .miniature-passport dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 16px; }
+  .miniature-passport dt, .miniature-passport dd { margin: 8px 0 0; }
+}
+@media (max-width: 600px) {
+  .storyboard-page { font-size: 17px; }
+  .storyboard-header { flex-wrap: wrap; gap: 8px 16px; }
+  .miniature-view-controls button { padding-inline: 12px; }
+}

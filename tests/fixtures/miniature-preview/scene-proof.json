@@ -1,0 +1,196 @@
+{
+  "capability": "fixed-cut-slab-preview-v1",
+  "asset_id": "steelflow:shear:CUT-SLAB",
+  "variant_id": "variant:shear:CUT-SLAB",
+  "placement_id": "equipment:CUT-SLAB",
+  "source_files": {
+    "public/assets/steelworks/manifest.json": "b38745a8f648ec00ba683242d14cb66a008961ab1aba95c1df78e3e1a44a0e01",
+    "assets/source/shear.blend": "655d4dc6061413c29d6455847f9904ae345dbc8c961132aefbabe79bef497a02",
+    "public/assets/steelworks/shear-lod0.glb": "4c64ce81e492752276e8a08f16ef1a8b23ca0d33598d28e281bee7b9903ad32b",
+    "shared/motion-recipes.json": "4293c1a358d699ccf57cf5dc0b247588e0742f23933586b91e57b4336a67e52e",
+    "assets/source/recipe.json": "5264ad185157058c1be0a75471daeec70e383f39210e430b418d1e22bf715b0b",
+    "assets/source/build.py": "ac504bc6d4136f56c05f264f48ebc9f7a3ae383895bb49c062d04e6c26262276",
+    "assets/toolchain.json": "c47db358bdf53ea856e10573f9db8766fea30ea1660cedaa86467781b5d0aa90"
+  },
+  "binding": {
+    "owner_id": "CUT-SLAB",
+    "policy_id": "policy:equipment:shear",
+    "sockets": [
+      {
+        "socket_id": "support",
+        "family": "SLAB",
+        "motion_function_ids": [],
+        "position_m": [
+          -1.3,
+          1.05,
+          0
+        ],
+        "orientation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "socket_id": "entry",
+        "family": "SLAB",
+        "motion_function_ids": [],
+        "position_m": [
+          -1.4,
+          1.05,
+          0
+        ],
+        "orientation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "socket_id": "work",
+        "family": "SLAB",
+        "motion_function_ids": [],
+        "position_m": [
+          0.3,
+          1.05,
+          0
+        ],
+        "orientation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "socket_id": "exit",
+        "family": "SLAB",
+        "motion_function_ids": [],
+        "position_m": [
+          1.4,
+          1.05,
+          0
+        ],
+        "orientation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "socket_id": "service_support",
+        "family": "PACKAGED",
+        "motion_function_ids": [],
+        "position_m": [
+          -1.3601904733171026,
+          1.6559675827260376,
+          -1.1327621688890221
+        ],
+        "orientation_xyzw": [
+          0.2246911776194415,
+          0.16472716280865693,
+          0.038569773662357726,
+          0.9596307670623286
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "function_id": "cutting_tool",
+        "node_id": "cutting_tool",
+        "kind": "translation",
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "pivot_m": [
+          0,
+          1.8,
+          0
+        ],
+        "min_value": 0,
+        "max_value": 0.48
+      }
+    ]
+  },
+  "authorization": {
+    "schema_version": 1,
+    "run_id": "miniature-preview-template",
+    "bundle_id": "factory-contract-test-v3",
+    "bundle_hash": "7ef48579abbb4b70ca49f429b2a653290c8244d48010afd3d82253933a346ed9",
+    "revision": 0,
+    "confirmed_sim_ms": 1000,
+    "execution_id": "motion-process",
+    "execution_kind": "process",
+    "recipe_id": "motion:source:cs-cut-slab",
+    "phase_start_ms": 0,
+    "phase_end_ms": 2000,
+    "effective_sim_ms": 1000,
+    "frozen_progress": 0.5,
+    "clock_state": "paused",
+    "material": {
+      "material_id": "stock-coil",
+      "material_version_id": "stock-coil-v1",
+      "form": "SLAB",
+      "dimensions": {
+        "length_mm": 1000,
+        "width_mm": 500,
+        "thickness_mm": 200,
+        "diameter_mm": null,
+        "inner_diameter_mm": null
+      },
+      "support_local_mm": [
+        0,
+        -100,
+        0
+      ],
+      "orientation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "attachment_id": "custody-stock-coil",
+    "anchor": {
+      "owner_id": "CUT-SLAB",
+      "socket_id": "work",
+      "position_m": [
+        0.3,
+        1.05,
+        0
+      ],
+      "orientation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "channels": [
+      {
+        "function_id": "cutting_tool",
+        "node_id": "cutting_tool",
+        "kind": "translation",
+        "window_id": "work",
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "pivot_m": [
+          0,
+          1.8,
+          0
+        ],
+        "start_value": 0,
+        "end_value": 0.48
+      }
+    ],
+    "boundary": null
+  }
+}

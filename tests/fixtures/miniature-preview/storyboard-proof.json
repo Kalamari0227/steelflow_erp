@@ -1,0 +1,741 @@
+{
+  "version": 1,
+  "kind": "static-hr-storyboard",
+  "qualification": "pre_admission",
+  "material_id": "hr-strip-01",
+  "material_version_id": "hr-strip-01-v1",
+  "attachment_id": "hr-strip-01-custody",
+  "owner_id": "CS-HR-06",
+  "wrap_fraction": 0.35,
+  "material_local_position_m": [
+    0,
+    1.326,
+    0.35
+  ],
+  "source_files": {
+    "shared/factory-world-v2.json": "d2b9ab5afdb064f4f22da193c806ded0af43a2110f815d2ac4b9213b6411562b",
+    "public/assets/steelworks/hot-rolling/manifest.json": "0d87854b86670316a47d5b265b79aa73fa4470b11f38585a682cdd26c353e060",
+    "tests/fixtures/hot-rolling/material.tsx": "a2c30783f6c0e65c8f22c74c2b8ac89707b01e40254382a1bbcfdb047002c5e2",
+    "tests/fixtures/miniature-preview/build-storyboard.ts": "1d24ba44b93d92fab085d991bd1ecf84f0c73e2d2195559748afa59c6327647d",
+    "tests/fixtures/miniature-preview/prepare_storyboard.py": "99e02c4d35e0d48c1010db3c2bbb6be497dba75fd8486befa7c116665c3bc2cd",
+    "assets/source/hot-rolling/HSM-A.blend": "28d8972caff794c69525b68990dfbb7c74a834383d0371045cb711bbf98258aa",
+    "public/assets/steelworks/hot-rolling/HSM-A-lod0.glb": "f687bc774d34d085197b5e4a7445037156c386ad51a748ccb2ea1f9358da5966",
+    "assets/source/hot-rolling/CS-HR-05.blend": "3a277cc4a75a2d3adff7e03ce9cf41f815fee3420d13d215bdf85309d2f2e739",
+    "public/assets/steelworks/hot-rolling/CS-HR-05-lod0.glb": "d37f970013dbb79047c4fbf6984b17691d40bd353f44959b5a0da7c1045d76a8",
+    "assets/source/hot-rolling/CS-HR-06.blend": "38102d4d8d09fcf27593110e1c24d8b15a4f5a532844946df8efd6a38d0e28ba",
+    "public/assets/steelworks/hot-rolling/CS-HR-06-lod0.glb": "4e2becbf40592401414a2ebd3f7ab0235b5dbb81e09c9237eef2853612c8ab6a"
+  },
+  "assets": [
+    {
+      "entity_id": "HSM-A",
+      "asset_id": "steelflow:hot-rolling:HSM-A",
+      "variant_id": "variant:finishing_mill:HSM-A",
+      "placement_id": "equipment:HSM-A",
+      "source_hash": "28d8972caff794c69525b68990dfbb7c74a834383d0371045cb711bbf98258aa",
+      "binding": {
+        "owner_id": "HSM-A",
+        "policy_id": "policy:equipment:finishing_mill",
+        "sockets": [
+          {
+            "socket_id": "entry",
+            "family": "STRIP",
+            "motion_function_ids": [],
+            "position_m": [
+              -5.6,
+              1.32,
+              0
+            ],
+            "orientation_xyzw": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "socket_id": "work",
+            "family": "STRIP",
+            "motion_function_ids": [],
+            "position_m": [
+              0,
+              1.32,
+              0
+            ],
+            "orientation_xyzw": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "socket_id": "exit",
+            "family": "STRIP",
+            "motion_function_ids": [],
+            "position_m": [
+              5.6,
+              1.32,
+              0
+            ],
+            "orientation_xyzw": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "socket_id": "support",
+            "family": "STRIP",
+            "motion_function_ids": [],
+            "position_m": [
+              0,
+              1.32,
+              0
+            ],
+            "orientation_xyzw": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "socket_id": "service_support",
+            "family": "PACKAGED",
+            "motion_function_ids": [],
+            "position_m": [
+              -5.5,
+              0.6537631498515315,
+              2.0266368864179314
+            ],
+            "orientation_xyzw": [
+              0.2279775235351884,
+              0,
+              0,
+              0.9736663950053749
+            ]
+          }
+        ],
+        "functions": [
+          {
+            "function_id": "finishing_roll",
+            "node_id": "finishing_roll",
+            "kind": "rotation",
+            "axis": [
+              0,
+              0,
+              -1
+            ],
+            "pivot_m": [
+              -3,
+              0.9400000000000001,
+              0
+            ],
+            "min_value": 0,
+            "max_value": 14.210526315789474
+          }
+        ],
+        "internal_feeds": [
+          {
+            "schema_version": 1,
+            "id": "internal-feed:HSM-A:v1",
+            "kind": "linear_roller_feed",
+            "custody_socket_id": "work",
+            "start_m": [
+              -2.7,
+              1.32,
+              0
+            ],
+            "end_m": [
+              2.7,
+              1.32,
+              0
+            ],
+            "driver_function_id": "finishing_roll",
+            "rollers": [
+              {
+                "part_id": "finishing_roll",
+                "surface_node_id": "finishing_roll_barrel",
+                "radius_m": 0.38,
+                "width_m": 3,
+                "center_m": [
+                  -3,
+                  0.9400000000000001,
+                  0
+                ],
+                "ratio": 1
+              },
+              {
+                "part_id": "stand_1_lower_roll",
+                "surface_node_id": "stand_1_lower_roll_barrel",
+                "radius_m": 0.38,
+                "width_m": 3,
+                "center_m": [
+                  -1,
+                  0.9400000000000001,
+                  0
+                ],
+                "ratio": 1
+              },
+              {
+                "part_id": "stand_2_lower_roll",
+                "surface_node_id": "stand_2_lower_roll_barrel",
+                "radius_m": 0.38,
+                "width_m": 3,
+                "center_m": [
+                  1,
+                  0.9400000000000001,
+                  0
+                ],
+                "ratio": 1
+              },
+              {
+                "part_id": "stand_3_lower_roll",
+                "surface_node_id": "stand_3_lower_roll_barrel",
+                "radius_m": 0.38,
+                "width_m": 3,
+                "center_m": [
+                  3,
+                  0.9400000000000001,
+                  0
+                ],
+                "ratio": 1
+              },
+              {
+                "part_id": "entry_table_idler_0",
+                "surface_node_id": "entry_table_idler_0",
+                "radius_m": 0.16,
+                "width_m": 3,
+                "center_m": [
+                  -5.6,
+                  1.16,
+                  0
+                ],
+                "ratio": 2.375
+              },
+              {
+                "part_id": "entry_table_idler_1",
+                "surface_node_id": "entry_table_idler_1",
+                "radius_m": 0.16,
+                "width_m": 3,
+                "center_m": [
+                  -5.1625,
+                  1.16,
+                  0
+                ],
+                "ratio": 2.375
+              },
+              {
+                "part_id": "entry_table_idler_2",
+                "surface_node_id": "entry_table_idler_2",
+                "radius_m": 0.16,
+                "width_m": 3,
+                "center_m": [
+                  -4.725,
+                  1.16,
+                  0
+                ],
+                "ratio": 2.375
+              },
+              {
+                "part_id": "entry_table_idler_3",
+                "surface_node_id": "entry_table_idler_3",
+                "radius_m": 0.16,
+                "width_m": 3,
+                "center_m": [
+                  -4.2875,
+                  1.16,
+                  0
+                ],
+                "ratio": 2.375
+              },
+              {
+                "part_id": "entry_table_idler_4",
+                "surface_node_id": "entry_table_idler_4",
+                "radius_m": 0.16,
+                "width_m": 3,
+                "center_m": [
+                  -3.85,
+                  1.16,
+                  0
+                ],
+                "ratio": 2.375
+              },
+              {
+                "part_id": "exit_table_idler_0",
+                "surface_node_id": "exit_table_idler_0",
+                "radius_m": 0.16,
+                "width_m": 3,
+                "center_m": [
+                  3.85,
+                  1.16,
+                  0
+                ],
+                "ratio": 2.375
+              },
+              {
+                "part_id": "exit_table_idler_1",
+                "surface_node_id": "exit_table_idler_1",
+                "radius_m": 0.16,
+                "width_m": 3,
+                "center_m": [
+                  4.2875,
+                  1.16,
+                  0
+                ],
+                "ratio": 2.375
+              },
+              {
+                "part_id": "exit_table_idler_2",
+                "surface_node_id": "exit_table_idler_2",
+                "radius_m": 0.16,
+                "width_m": 3,
+                "center_m": [
+                  4.725,
+                  1.16,
+                  0
+                ],
+                "ratio": 2.375
+              },
+              {
+                "part_id": "exit_table_idler_3",
+                "surface_node_id": "exit_table_idler_3",
+                "radius_m": 0.16,
+                "width_m": 3,
+                "center_m": [
+                  5.1625,
+                  1.16,
+                  0
+                ],
+                "ratio": 2.375
+              },
+              {
+                "part_id": "exit_table_idler_4",
+                "surface_node_id": "exit_table_idler_4",
+                "radius_m": 0.16,
+                "width_m": 3,
+                "center_m": [
+                  5.6,
+                  1.16,
+                  0
+                ],
+                "ratio": 2.375
+              },
+              {
+                "part_id": "middle_table_idler_0",
+                "surface_node_id": "middle_table_idler_0",
+                "radius_m": 0.16,
+                "width_m": 3,
+                "center_m": [
+                  0,
+                  1.16,
+                  0
+                ],
+                "ratio": 2.375
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "entity_id": "CS-HR-05",
+      "asset_id": "steelflow:hot-rolling:CS-HR-05",
+      "variant_id": "variant:cooling:CS-HR-05",
+      "placement_id": "equipment:CS-HR-05",
+      "source_hash": "3a277cc4a75a2d3adff7e03ce9cf41f815fee3420d13d215bdf85309d2f2e739",
+      "binding": {
+        "owner_id": "CS-HR-05",
+        "policy_id": "policy:equipment:cooling",
+        "sockets": [
+          {
+            "socket_id": "entry",
+            "family": "STRIP",
+            "motion_function_ids": [],
+            "position_m": [
+              -5.5,
+              1.32,
+              0
+            ],
+            "orientation_xyzw": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "socket_id": "work",
+            "family": "STRIP",
+            "motion_function_ids": [],
+            "position_m": [
+              0,
+              1.32,
+              0
+            ],
+            "orientation_xyzw": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "socket_id": "exit",
+            "family": "STRIP",
+            "motion_function_ids": [],
+            "position_m": [
+              5.5,
+              1.32,
+              0
+            ],
+            "orientation_xyzw": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "socket_id": "support",
+            "family": "STRIP",
+            "motion_function_ids": [],
+            "position_m": [
+              0,
+              1.32,
+              0
+            ],
+            "orientation_xyzw": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "socket_id": "service_support",
+            "family": "PACKAGED",
+            "motion_function_ids": [],
+            "position_m": [
+              -5.5,
+              0.6537631498515315,
+              1.7766368864179312
+            ],
+            "orientation_xyzw": [
+              0.2279775235351884,
+              0,
+              0,
+              0.9736663950053749
+            ]
+          }
+        ],
+        "functions": [
+          {
+            "function_id": "cooling_feed",
+            "node_id": "cooling_feed",
+            "kind": "rotation",
+            "axis": [
+              0,
+              0,
+              -1
+            ],
+            "pivot_m": [
+              -4.8,
+              1.1,
+              0
+            ],
+            "min_value": 0,
+            "max_value": 24.545454545454547
+          },
+          {
+            "function_id": "coolant_valve",
+            "node_id": "coolant_valve",
+            "kind": "rotation",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "pivot_m": [
+              -4,
+              2.1,
+              -1.85
+            ],
+            "min_value": 0,
+            "max_value": 1.5707963267948966
+          }
+        ],
+        "internal_feeds": [
+          {
+            "schema_version": 1,
+            "id": "internal-feed:CS-HR-05:v1",
+            "kind": "linear_roller_feed",
+            "custody_socket_id": "work",
+            "start_m": [
+              -2.7,
+              1.32,
+              0
+            ],
+            "end_m": [
+              2.7,
+              1.32,
+              0
+            ],
+            "driver_function_id": "cooling_feed",
+            "rollers": [
+              {
+                "part_id": "cooling_feed",
+                "surface_node_id": "cooling_drive",
+                "radius_m": 0.22,
+                "width_m": 2.5,
+                "center_m": [
+                  -4.8,
+                  1.1,
+                  0
+                ],
+                "ratio": 1
+              },
+              {
+                "part_id": "table_idler_0",
+                "surface_node_id": "table_idler_0",
+                "radius_m": 0.16,
+                "width_m": 2.5,
+                "center_m": [
+                  -5.5,
+                  1.16,
+                  0
+                ],
+                "ratio": 1.375
+              },
+              {
+                "part_id": "table_idler_1",
+                "surface_node_id": "table_idler_1",
+                "radius_m": 0.16,
+                "width_m": 2.5,
+                "center_m": [
+                  -4.125,
+                  1.16,
+                  0
+                ],
+                "ratio": 1.375
+              },
+              {
+                "part_id": "table_idler_2",
+                "surface_node_id": "table_idler_2",
+                "radius_m": 0.16,
+                "width_m": 2.5,
+                "center_m": [
+                  -2.75,
+                  1.16,
+                  0
+                ],
+                "ratio": 1.375
+              },
+              {
+                "part_id": "table_idler_3",
+                "surface_node_id": "table_idler_3",
+                "radius_m": 0.16,
+                "width_m": 2.5,
+                "center_m": [
+                  -1.375,
+                  1.16,
+                  0
+                ],
+                "ratio": 1.375
+              },
+              {
+                "part_id": "table_idler_4",
+                "surface_node_id": "table_idler_4",
+                "radius_m": 0.16,
+                "width_m": 2.5,
+                "center_m": [
+                  0,
+                  1.16,
+                  0
+                ],
+                "ratio": 1.375
+              },
+              {
+                "part_id": "table_idler_5",
+                "surface_node_id": "table_idler_5",
+                "radius_m": 0.16,
+                "width_m": 2.5,
+                "center_m": [
+                  1.375,
+                  1.16,
+                  0
+                ],
+                "ratio": 1.375
+              },
+              {
+                "part_id": "table_idler_6",
+                "surface_node_id": "table_idler_6",
+                "radius_m": 0.16,
+                "width_m": 2.5,
+                "center_m": [
+                  2.75,
+                  1.16,
+                  0
+                ],
+                "ratio": 1.375
+              },
+              {
+                "part_id": "table_idler_7",
+                "surface_node_id": "table_idler_7",
+                "radius_m": 0.16,
+                "width_m": 2.5,
+                "center_m": [
+                  4.125,
+                  1.16,
+                  0
+                ],
+                "ratio": 1.375
+              },
+              {
+                "part_id": "table_idler_8",
+                "surface_node_id": "table_idler_8",
+                "radius_m": 0.16,
+                "width_m": 2.5,
+                "center_m": [
+                  5.5,
+                  1.16,
+                  0
+                ],
+                "ratio": 1.375
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "entity_id": "CS-HR-06",
+      "asset_id": "steelflow:hot-rolling:CS-HR-06",
+      "variant_id": "variant:coiler:CS-HR-06",
+      "placement_id": "equipment:CS-HR-06",
+      "source_hash": "38102d4d8d09fcf27593110e1c24d8b15a4f5a532844946df8efd6a38d0e28ba",
+      "binding": {
+        "owner_id": "CS-HR-06",
+        "policy_id": "policy:equipment:coiler",
+        "sockets": [
+          {
+            "socket_id": "entry",
+            "family": "STRIP",
+            "motion_function_ids": [],
+            "position_m": [
+              -3.6,
+              1.32,
+              0
+            ],
+            "orientation_xyzw": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "socket_id": "work",
+            "family": "STRIP",
+            "motion_function_ids": [],
+            "position_m": [
+              0.3,
+              1.32,
+              0
+            ],
+            "orientation_xyzw": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "socket_id": "exit",
+            "family": "STRIP",
+            "motion_function_ids": [],
+            "position_m": [
+              -0.6999999999999997,
+              1.32,
+              0
+            ],
+            "orientation_xyzw": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "socket_id": "support",
+            "family": "STRIP",
+            "motion_function_ids": [],
+            "position_m": [
+              0.3,
+              1.32,
+              0
+            ],
+            "orientation_xyzw": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "socket_id": "winding_support",
+            "family": "STRIP",
+            "motion_function_ids": [],
+            "position_m": [
+              0.7,
+              2.212,
+              0.35
+            ],
+            "orientation_xyzw": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "socket_id": "service_support",
+            "family": "PACKAGED",
+            "motion_function_ids": [],
+            "position_m": [
+              -3.5,
+              0.6537631498515315,
+              2.1266368864179315
+            ],
+            "orientation_xyzw": [
+              0.2279775235351884,
+              0,
+              0,
+              0.9736663950053749
+            ]
+          }
+        ],
+        "functions": [
+          {
+            "function_id": "winding_mandrel",
+            "node_id": "winding_mandrel",
+            "kind": "rotation",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "pivot_m": [
+              0.7,
+              1.772,
+              0.35
+            ],
+            "min_value": 0,
+            "max_value": 6.283185307179586
+          }
+        ]
+      }
+    }
+  ]
+}

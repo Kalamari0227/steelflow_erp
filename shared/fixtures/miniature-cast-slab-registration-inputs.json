@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "source": {"origin": "current", "path": "assets/source/steelmaking/CAST-SLAB.blend", "sha256": "f8d3b441675e515595f747bb56cde0a8c9f8e071f90b0743d3d4ee751b6f1909"},
+  "glb": {"origin": "current", "path": "public/assets/steelworks/steelmaking/CAST-SLAB-lod0.glb", "sha256": "9d98c3c10bd473cdb29e7ba6297a64a066bd6ff7d6bdd049342d04e5f183f32f"},
+  "asset_manifest": {"origin": "current", "path": "public/assets/steelworks/steelmaking/manifest.json", "sha256": "0d7b7354c59ec8c32aad8d19ec1b03ba4d40a75badc0f39a53237f0ff59320d0"},
+  "renderer": {"origin": "current", "path": "src/operations/scene/MiniatureComposition.tsx", "sha256": "4a4a076ec6d82d8c644e8ee2ec0a68764f34181c518b41088e169b03e1df1015"},
+  "reconciliation": {"origin": "current", "path": "shared/fixtures/miniature-reconciliation-inputs.json", "sha256": "f57696dddf1495073f3c54a386c29a30b2fb348092a396767ac9624e2184ff80"},
+  "native_witness": {"origin": "current", "path": ".artifacts/runs/44d7757e-ad14-4eb4-b8f1-bd4d55e97408/evidence/source-placement-witness.json", "sha256": "4d96e74248ff0e638c1ad632eadceb547f9a4e575ab7d08abe6952826f7c7608"}
+}

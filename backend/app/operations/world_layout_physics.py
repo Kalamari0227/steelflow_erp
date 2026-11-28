@@ -1,5 +1,6 @@
 """Static envelope admission with scoped doors, train tails and crane contact reach."""
 from math import dist,hypot
+from collections.abc import Callable
 from app.operations.world_contract import FactoryWorld
 from app.operations.world_clearance import local,sweep_height,sweep_radius,swept_hits,crossing,vertical_interval,envelope_crossing
 from app.operations.world_geometry import compose_pose
@@ -40,7 +41,10 @@ def interior_permits(world: FactoryWorld, request: tuple[Footprint,DesignProfile
     return False
 
 
-def validate_sweeps(world: FactoryWorld) -> int:
+SweepObserver = Callable[[Trajectory,DesignProfile,tuple[str,...],Footprint],None]
+
+
+def validate_sweeps(world: FactoryWorld, *, on_obstruction: SweepObserver | None = None) -> int:
     spatial=world.spatial
     require(spatial is not None,'spatial_required','world')
     profiles={p.id:p for p in spatial.profiles}
@@ -51,8 +55,10 @@ def validate_sweeps(world: FactoryWorld) -> int:
     count=0
     def check(trajectory: Trajectory, profile: DesignProfile, ids: tuple[str,...]) -> None:
         for box in fixed:
-            if swept_hits(trajectory,box,profile):
-                require(interior_permits(world,(box,profile,ids),trajectory),'swept_obstruction',ids[0]+':'+box.id)
+            if swept_hits(trajectory,box,profile) and not interior_permits(world,(box,profile,ids),trajectory):
+                if on_obstruction is not None:
+                    on_obstruction(trajectory,profile,ids,box)
+                require(False,'swept_obstruction',ids[0]+':'+box.id)
     for segment in world.segments:
         policy=policies[segment.id]
         for identity in policy.profile_ids:

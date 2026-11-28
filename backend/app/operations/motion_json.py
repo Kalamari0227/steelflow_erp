@@ -1,6 +1,7 @@
 """Motion-owned syntax-first UTF-8/duplicate and strict numeric boundary."""
 
 import json
+from dataclasses import dataclass
 from typing import Final, Literal, assert_never
 from pydantic import JsonValue, TypeAdapter
 from .motion_types import MotionError
@@ -60,20 +61,53 @@ def unique_pairs(pairs: list[tuple[str, JsonValue]]) -> dict[str, JsonValue]:
     return result
 
 
-def strict_integers(value: JsonValue, path: tuple[str, ...]) -> None:
+
+@dataclass(frozen=True, slots=True)
+class _FrameObjectPairs:
+    pairs: tuple[tuple[str, "_FrameNode"], ...]
+
+
+type _FrameNode = _FrameObjectPairs | list[_FrameNode] | str | int | float | bool | None
+
+
+def _frame_pairs(pairs: list[tuple[str, _FrameNode]]) -> _FrameObjectPairs:
+    return _FrameObjectPairs(tuple(pairs))
+
+
+def _frame_value(node: _FrameNode) -> JsonValue:
+    """Visit each decoded key before its value, preserving serialized encounter order."""
+    match node:
+        case _FrameObjectPairs():
+            result: dict[str, JsonValue] = {}
+            for key, child in node.pairs:
+                if key in result:
+                    raise MotionError("duplicate", key)
+                result[key] = _frame_value(child)
+            return result
+        case list():
+            return [_frame_value(child) for child in node]
+        case str() | int() | float() | bool() | None:
+            return node
+        case unreachable:
+            assert_never(unreachable)
+
+
+def strict_integers(value: JsonValue, path: tuple[str, ...], *, frame: bool = False) -> None:
     """Keep strict T5/motion scalars separate from T3 mathematical integers."""
     match value:
         case dict():
             for key, item in value.items():
-                strict_integers(item, (*path, key))
+                strict_integers(item, (*path, key), frame=frame)
         case list():
             for item in value:
-                strict_integers(item, path)
+                strict_integers(item, path, frame=frame)
         case float():
-            snapshot = path[:2] == ("context", "snapshot")
-            world = path[:2] == ("context", "world")
+            snapshot = path[:2] == ("context", "snapshot") or (frame and path[:1] == ("world",))
+            world = path[:2] == ("context", "world") or (frame and path[:1] == ("layout",))
             keys = SNAPSHOT_INTEGERS if snapshot else MOTION_INTEGERS
-            if not world and path and path[-1] in keys:
+            frame_integer = frame and path[:1] == ("world",) and (
+                path[-1] == "schema_version" or (len(path) > 1 and path[1] == "kpis" and path[-1] != "run_id"))
+            if frame_integer or (not world and path and path[-1] in keys):
                 raise MotionError("invalid_contract", ".".join(path))
         case str() | int() | bool() | None:
             pass
@@ -83,7 +117,7 @@ def strict_integers(value: JsonValue, path: tuple[str, ...]) -> None:
 
 def motion_json(
     raw: str | bytes,
-    scope: Literal["request", "envelope", "context", "registry"] = "request",
+    scope: Literal["request", "envelope", "context", "registry", "frame"] = "request",
 ) -> JsonValue:
     """Complete syntax before inspecting any duplicate keys or strict scalars."""
     try:
@@ -95,12 +129,16 @@ def motion_json(
             case unreachable:
                 assert_never(unreachable)
         json.loads(text, parse_constant=reject_constant)
-        value = JSON_VALUE.validate_python(
-            json.loads(
-                text, object_pairs_hook=unique_pairs, parse_constant=reject_constant
+        if scope == "frame":
+            tree = json.loads(text, object_pairs_hook=_frame_pairs, parse_constant=reject_constant)
+            value = JSON_VALUE.validate_python(_frame_value(tree))
+        else:
+            value = JSON_VALUE.validate_python(
+                json.loads(
+                    text, object_pairs_hook=unique_pairs, parse_constant=reject_constant
+                )
             )
-        )
     except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as error:
         raise MotionError("json", "UTF-8/JSON") from error
-    strict_integers(value, ("context",) if scope == "context" else ())
+    strict_integers(value, ("context",) if scope == "context" else (), frame=scope == "frame")
     return value

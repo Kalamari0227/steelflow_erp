@@ -171,3 +171,39 @@ Ti 상류는 **구매 잉곳 입고**에서 시작한다. 역사 카탈로그의
 각 제품·원본 단계·컴파일 단계/연결·배치·kind·semantic variant·새 물류 leg를 해당 요구 및 QA 행에 연결한다. 코드가 바뀌었다고 expected 요구를 자동 추가해 일치시키지 않는다. 누락·중복·알 수 없는 ID, 고아 매핑, QA 없는 관찰 개체, generic fallback은 검증 실패여야 한다. 원문 범위를 보완할 때는 출처/승인 범위·불확실성·전달 작업·증거 요구를 함께 갱신한다.
 
 T2 감사는 문서·등록부의 정직성과 추적 가능성을 확인한다. 최종 제품 완료에는 각 행의 실제 구현·단계/분기·부품 동작·소재 지지·custody·ERP 상태·화면/연속 영상 증거와 독립 검토가 필요하다. 현재 도식 재접근 제한, HGI 전용 도식 부재, 역사 자료 한계, Ti 분기 수정, 기구 치수/속도/현장 SOP 미확인, 후속 제품 증거 부재를 완료로 바꾸지 않는다. 공정 관찰 화면은 같은 공장·주문·소재·run·업무 시계의 상세 보기이며 별도의 전시 데모 시계를 만들지 않는다.
+
+## 미니어처 재정렬 Task4 추가 수락 연결 — 2026-11-06
+
+이 부록은 위 원문·불확실성·기존 source/requirement/disposition의 의미를 변경하지 않는다. 기존 [coverage-registry.json](../shared/coverage-registry.json)은 strict v1 소비자가 있으므로 바이트 그대로 보존한다. 추가 수락은 [miniature-acceptance-registry.json](../shared/miniature-acceptance-registry.json)에 별도로 등록하고 기존 coverage의 SHA-256과 정확한 ID 집합에 연결한다. 등록 성공은 구현·생산·시각 PASS가 아니며 모든 새 수락 상태는 `pending`, 증거는 빈 배열이다.
+
+### 서로 다른 분모와 연결
+
+| 층 | 이번 등록 범위와 의미 |
+| --- | --- |
+| 공개 도식 | 8개 source URL의 14도식 변형, 15보존 캡처. 후판 도식 1개를 두 장으로 보존했다. HGI 전용 도식은 미확인이며 별도 원문 그림을 발명하지 않는다. |
+| 기존 데모 단계 | 17개 원본 데모의 187개 identity와 원문 step 바이트 의미를 보존한다. 49개 입고·검사·포장·출하 경계 치환과 138개 유지 제조 단계를 각각 등록한다. 이 187은 전체 제조 기구 수나 승인 제품 수가 아니다. |
+| 승인 제품과 compiled step | 승인 제품 20개와 현재 compiled step 348개. 같은 원본 step을 여러 제품 recipe가 재사용하므로 187과 348을 같은 분모로 합치지 않는다. slab/bloom/billet은 승인된 반제품 경로이며 원문 도식 3개 추가를 뜻하지 않는다. |
+| 원문·범위 요구 | 기존 source 179개와 scope 155개, 총334개 요구에 각각 source→compiled step→등록 variant→placement→motion recipe→QA의 join을 제공한다. 유지138단계 이외의 원문 추가 기구·구간 기능도 별도 요구다. |
+| 등록 자산 연결 | 기존158개 설비 semantic binding과 계획29개 binding을 구분한다. 계획 placement는 실제 배치 완료가 아니다. 기존40 kind·각 semantic variant·모든 선언된 equipment/crane/vehicle 배치와31 hall 및 신규 운송·건축 제안에 개별 수락 행을 둔다. 같은 source/mesh를 공유해도 배치별 접점·선택 검수를 생략하지 않는다. |
+| 생성·출시 모델 목록 | 현재4개 manifest의37개 entry는 별도 `release_models` 층이다. 같은 semantic variant가 여러 manifest에 나타날 수 있으며 source diagram·등록 variant·물리 배치의 개수로 더하지 않는다. manifest의 `production`/`built` 표기도 실제 납품·동작·품질 완료를 뜻하지 않는다. |
+| 운영·시각 수락 | 총2,426개 required QA 행에 기존 요구·관찰 인벤토리 연결과 신규 행을 보존한다. 이 중20개 continuous, 20×NORMAL/DELAY/RECOVERY=60개 scenario는 별도 식별된다. 행 개수는 현재 관찰값이며 고정 상한이나 완료 점수가 아니다. |
+
+입고·원료 해상·검수·계량·하역·재고, 검사·격리·재검·포장, 내부 접근·인계·빈차 복귀, ROAD/RAIL/SEA의 모든 등록 leg와 고객 인수는 각각 정확한 scope requirement 및 motion applicability에 연결된다. 모든 주문이 모든 교통수단을 통과한다는 뜻은 아니다. 선택한 계약의 실제 leg는 이후 실행 증거로 확인한다. 구입 소재는 실제 receiving 지점부터 시작하며 만들어지지 않은 상류 공정 이력을 덧붙이지 않는다.
+
+`source_stages`는 원본 step의 canonical SHA와 boundary category·replacement requirement·compiled identity·motion을 연결한다. `requirement_chains`는 각 요구의 실제 등록 binding/placement와 QA를 연결한다. 아직 없는 compiled mapping이나 asset binding은 `unresolved`에 명시하고 `planned_entity_ids`를 보존한다. 빈 연결을 generic 장비·허구의 compiled step·납품 수치로 채우지 않으며, 이 상태를 면제 또는 제품 완료로 해석하지 않는다.
+
+### 이전71행의 전체 수락 승계
+
+`legacy_crosswalk`는 old1..67과F1..F4를 정확히71행으로 보존한다. 각 행에 원본 `Old:<line>` anchor, 승인된 새 작업 책임, 원본 행의 전체 What/Acceptance/QA 및 supplemental 조건을 포함한 `original_section`과 SHA-256을 넣었다. 원본 문장은 보존된 [.omo/plans/steelflow-uniform-fidelity-factory.md](../.omo/plans/steelflow-uniform-fidelity-factory.md)와 직접 대조하며, 제목이나 정상 사례만 승계하는 방식은 거절한다. 새 책임은 후속 미니어처 계획의 승인된 old71 교차표를 별도 전사해 검증한다.
+
+`historical_complete`/`historical_held`/`historical_pending`은 원본 체크 상태를 설명하는 과거 기록이다. 원본의29개 완료·38개 held·4개 final pending 기록은 새 소스의 통과 수가 아니다. 모든 새 행의 상태는 계속 `pending`이고 과거 PASS·기존 영상·예시 receipt를 새 증거로 넣을 수 없다. 기존 실패·attempt·checkpoint·보존된 원문을 수정하거나 지우지 않는다.
+
+### 재사용 가능한 읽기 전용 검증
+
+[miniature_coverage.py](../tools/qa/miniature_coverage.py)가 실제 JSON을 엄격히 파싱하고 파일 해시·전수 ID·join·원문71행·개별 QA 차원을 검사한다. [wire/projection 모델](../tools/qa/miniature_coverage_models.py)은 frozen/strict/extra-forbid 형식이며 독립 validator와 후속 감사가 공유한다. 기존 coverage.py의 독립 원문 의미·원본 단계·live catalog 정합 검사도 그대로 소비한다. 현재 renderer에서 expected 목록을 추출하지 않는다.
+
+자산별 요구는 front/side/rear, close, full-cycle, contact, selection, normal/waiting/blocked/paused/resumed, LOD identity다. hall/stage는 overview/stage/detail·same-world·safe area·selection, 각 flow는 ordered boundaries·motion·support·custody·lineage·selection·normal/blocked/recovery를 요구한다. 신규 상세 기구도 source requirement 행과 실제 binding 행 양쪽의 의무를 갖는다. 실제 API·scene node·픽셀·연속 영상·접점·독립 검토는 후속 작업에서 제출해야 한다. 이 등록 검증은 실제 파일 내 GLB geometry나 기구 동작을 열어 확인하지 않으며 PASS를 생성하지 않는다.
+
+실제 gate 명령은 `PYTHONDONTWRITEBYTECODE=1 node scripts/storage.mjs run --category manual -- backend/.venv/bin/python tools/qa/miniature_coverage.py`다. 신규 시험은 같은 관리 wrapper로 `backend/.venv/bin/python -m pytest -p no:cacheprovider -c backend/pyproject.toml backend/tests/operations/test_miniature_coverage.py -k complete_independent_registry -q` 및 `-k reject_missing_generic_or_old_pass -q`를 실행한다. 누락 variant/leg/mode·소재 접점 검사 누락·generic 치환·과거 PASS·소스 해시 변경은 실제 serialized boundary에서 거절한다. 새 결과·명령·전후 소스 해시·실패 원본은 각 `.artifacts/runs/<id>/evidence/`에 보존한다.
+
+기존 visual-review-matrix의67행 누락과 편집 전9개 회귀 실패는 별도 시각 registry 정합 작업의 범위다. 새 acceptance 행이 존재한다는 이유로 그 matrix를 자동 채우거나 이전 실패를 PASS로 바꾸지 않는다. Task2의 미술·스토리 규약과 Task6의 실제 픽셀 검수 책임도 그대로 유지한다.

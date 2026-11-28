@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "kind": "isolated-native-negative-inputs",
+  "inputs": [
+    {
+      "path": "tests/miniature-carbon-native-negative.spec.ts",
+      "bytes": 9916,
+      "sha256": "78debd5cab2f329db48a4fd48e957a5cd4feea931ff1e2c4492d617f5b2cd77b"
+    },
+    {
+      "path": "tests/fixtures/miniature-preview/carbon-native-negative.mjs",
+      "bytes": 5991,
+      "sha256": "f05b8fc1c852e70fbc003f07860af89e8ec036da6069c3797849ca6186908ea8"
+    },
+    {
+      "path": "tests/fixtures/miniature-preview/carbon-native-negative.d.mts",
+      "bytes": 721,
+      "sha256": "1d40602eeff731ae34c0402a0db491c2ca45ce18321d1589cd2eb8599cddb5f6"
+    }
+  ]
+}

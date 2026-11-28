@@ -43,7 +43,8 @@ const node: z.ZodType<SchemaNode> = z.lazy(() => z.strictObject({
   title: z.string().optional(), default: z.unknown().optional(), format: z.literal('date-time').optional(),
 }).readonly());
 const patterns = new Set([
-  '^[A-Za-z0-9][A-Za-z0-9_.:-]*$', '^v2:[A-Za-z0-9][A-Za-z0-9_.:-]*$', '^[0-9a-f]{64}$',
+  '^[A-Za-z0-9][A-Za-z0-9_.:-]*$', '^v2:[A-Za-z0-9][A-Za-z0-9_.:-]*$', '^[0-9a-f]{64}$', '^[0-9a-f]{64}(?![\\s\\S])',
+  '^[A-Za-z0-9][A-Za-z0-9_.:-]*(?![\\s\\S])', '^v2:[A-Za-z0-9][A-Za-z0-9_.:-]*(?![\\s\\S])',
   '^(?!0000)[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,3}0{0,3})?(?:Z|\\+00:00)(?![\\s\\S])',
 ]);
 
@@ -74,12 +75,12 @@ export function admitProfile(input: unknown): SchemaNode {
 const schema = admitProfile(generated);
 const record = (value: unknown): value is Readonly<Record<string, unknown>> => typeof value === 'object' && value !== null && !Array.isArray(value);
 
-function matches(value: unknown, current: SchemaNode): boolean {
+export function matches(value: unknown, current: SchemaNode, root: SchemaNode = schema): boolean {
   if (current.$ref !== undefined) {
-    const target = own(schema.$defs, current.$ref.slice('#/$defs/'.length));
-    if (target === undefined || !matches(value, target)) return false;
+    const target = own(root.$defs, current.$ref.slice('#/$defs/'.length));
+    if (target === undefined || !matches(value, target, root)) return false;
   }
-  if (current.anyOf !== undefined && !current.anyOf.some(child => matches(value, child))) return false;
+  if (current.anyOf !== undefined && !current.anyOf.some(child => matches(value, child, root))) return false;
   const numeric = typeof value === 'number' && Number.isFinite(value);
   switch (current.type) {
     case 'object': if (!record(value)) return false; break;
@@ -98,16 +99,16 @@ function matches(value: unknown, current: SchemaNode): boolean {
     if (current.required?.some(key => !Object.hasOwn(value, key))) return false;
     for (const [key, item] of Object.entries(value)) {
       const child = own(current.properties, key);
-      if (child !== undefined) { if (!matches(item, child)) return false; }
+      if (child !== undefined) { if (!matches(item, child, root)) return false; }
       else if (current.additionalProperties === false) return false;
-      else if (typeof current.additionalProperties === 'object' && !matches(item, current.additionalProperties)) return false;
+      else if (typeof current.additionalProperties === 'object' && !matches(item, current.additionalProperties, root)) return false;
     }
   }
   if (Array.isArray(value)) {
     if (value.length < (current.minItems ?? 0) || (current.maxItems !== undefined && value.length > current.maxItems)) return false;
     for (let index = 0; index < value.length; index++) {
       const child = current.prefixItems?.[index] ?? current.items;
-      if (child !== undefined && !matches(value[index], child)) return false;
+      if (child !== undefined && !matches(value[index], child, root)) return false;
     }
   }
   if (typeof value === 'string' && ([...value].length < (current.minLength ?? 0) || (current.pattern !== undefined && !new RegExp(current.pattern).test(value)))) return false;

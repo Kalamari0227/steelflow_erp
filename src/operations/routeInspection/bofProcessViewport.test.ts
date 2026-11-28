@@ -1,0 +1,70 @@
+import { webcrypto } from 'node:crypto';
+import { Box3, Mesh, OrthographicCamera, Raycaster, Scene, Vector3 } from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { afterEach, expect, it, vi } from 'vitest';
+import { torpedoBofTestFixture } from './torpedoBofTestFixture';
+import { advanceTorpedoBof, departTorpedoBof, setTorpedoBofGate } from './torpedoBofState';
+import { createBofProcessViewport } from './bofProcessViewport';
+import type { BofProcessReceipt } from './bofProcessBinding';
+import { bofProcessBindingKey } from './bofProcessBinding';
+import { advanceBofProcess, initialBofProcessState, setBofProcessGate, startBofProcess } from './bofProcessState';
+
+afterEach(() => vi.unstubAllGlobals());
+it('loads pinned source, hands the same pool renderer over before transport draw, restores source view and invalidates on return reset', async () => {
+  vi.stubGlobal('crypto', webcrypto);
+  const f = await torpedoBofTestFixture(), dock = advanceTorpedoBof(departTorpedoBof(f.ready, f.admission), 100), returned = advanceTorpedoBof(setTorpedoBofGate(dock, true, true), 100);
+  f.apply(returned);
+  const scene = new Scene(); scene.add(f.world);
+  const camera = new OrthographicCamera(), canvas = document.createElement('canvas'), controls = new OrbitControls(camera, canvas);
+  const callback = vi.fn<(receipt: BofProcessReceipt | null, reason: string) => void>(), viewport = createBofProcessViewport({ scene, camera, canvas, controls }, callback, () => undefined);
+  const context = { transport: f.transport, torpedo: returned, owner: { contextKey: 'same-slab-source', tappingEpoch: 0, torpedoEpoch: 0 }, active: true, width: 390, height: 440 };
+  try {
+    viewport.apply({ ...context, snapshot: { state: initialBofProcessState(), view: 'design' } });
+    await vi.waitFor(() => expect(callback.mock.calls.some(([receipt]) => receipt !== null)).toBe(true));
+    const receipt = callback.mock.calls.find(([receipt]) => receipt !== null)?.[0]; if (!receipt) throw new Error('Real geometry receipt required');
+    const initial = initialBofProcessState(bofProcessBindingKey(receipt)), flowing = advanceBofProcess(setBofProcessGate(advanceBofProcess(startBofProcess(initial, true), 6), true, true), 4);
+    expect(viewport.apply({ ...context, snapshot: { state: flowing, view: 'outlet' } })).toBe(true);
+    const o = JSON.parse(canvas.dataset.bofProcessObservation ?? '{}'); f.apply(returned);
+    expect(f.transport.observe().material.bof.volume_m3).toBeCloseTo(4e-6, 13);
+    expect(o.pool.mesh_uuid).toBe(receipt.pool_uuid); expect(o.camera.stage).toBe('new-bottom-bore-optical-section');
+    const derived: Mesh[] = [];
+    scene.traverseVisible(object => { if (object instanceof Mesh && object.name.startsWith('bofProcessDerived:')) derived.push(object); });
+    const wall = new Raycaster(new Vector3(178.3, 1.13, 9.6), new Vector3(0, 0, 1), 0, .1).intersectObjects(derived, false)[0];
+    if (!wall) throw new Error('Actual front bore wall required');
+    const nearPlaneZ = new Vector3(0, 0, -camera.near).applyMatrix4(camera.matrixWorld).z;
+    const flowFrontZ = Math.max(...o.flow.map((row: { position_m: number[]; scale_m: number[] }) => (row.position_m[2] ?? 0) + (row.scale_m[2] ?? 0) / 2));
+    expect(nearPlaneZ).toBeLessThan(wall.point.z - .0005);
+    expect(nearPlaneZ).toBeGreaterThan(flowFrontZ + .0001);
+    expect(camera.far).toBeLessThanOrEqual(2);
+    const poolBounds = new Box3().setFromObject(f.transport.bofPool), poolBack = new Vector3(178.3, poolBounds.getCenter(new Vector3()).y, poolBounds.min.z);
+    expect(Math.abs(poolBack.clone().project(camera).y)).toBeLessThan(1);
+    expect(poolBack.clone().applyMatrix4(camera.matrixWorldInverse).z).toBeGreaterThan(-camera.far);
+    const contextVertical = (() => { viewport.apply({ ...context, snapshot: { state: flowing, view: 'design' } }); return camera.top - camera.bottom; })();
+    viewport.apply({ ...context, snapshot: { state: flowing, view: 'flow' } });
+    const meshes: Mesh[] = []; scene.traverseVisible(object => { if (object instanceof Mesh) meshes.push(object); });
+    const falling = meshes.filter(mesh => mesh.name.startsWith('sameTracerBofFiniteFlow:')).sort((a, b) => Math.abs(a.getWorldPosition(new Vector3()).y - .74) - Math.abs(b.getWorldPosition(new Vector3()).y - .74))[0];
+    if (!falling) throw new Error('Actual free-falling sample required');
+    const bounds = new Box3().setFromObject(falling), projected = new Box3();
+    for (const x of [bounds.min.x, bounds.max.x]) for (const y of [bounds.min.y, bounds.max.y]) for (const z of [bounds.min.z, bounds.max.z]) projected.expandByPoint(new Vector3(x, y, z).project(camera));
+    expect((projected.max.x - projected.min.x) * context.width / 2).toBeGreaterThan(2);
+    expect((projected.max.y - projected.min.y) * context.height / 2).toBeGreaterThan(10);
+    const positions = falling.geometry.getAttribute('position'), index = falling.geometry.index;
+    let projectedArea = 0;
+    for (let offset = 0; offset < (index?.count ?? positions.count); offset += 3) {
+      const [a, b, c] = [0, 1, 2].map(delta => new Vector3().fromBufferAttribute(positions, index ? index.getX(offset + delta) : offset + delta).applyMatrix4(falling.matrixWorld).project(camera));
+      if (a && b && c) projectedArea += Math.max(0, (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)) * context.width * context.height / 8;
+    }
+    expect(projectedArea).toBeGreaterThan(40);
+    expect(Math.max(...projected.min.toArray().map(Math.abs), ...projected.max.toArray().map(Math.abs))).toBeLessThan(1);
+    const center = bounds.getCenter(new Vector3()), distance = center.distanceTo(camera.position);
+    expect(new Raycaster(camera.position, center.clone().sub(camera.position).normalize(), camera.near, distance).intersectObjects(meshes, false)[0]?.object).toBe(falling);
+    expect(camera.top - camera.bottom).toBeLessThan(contextVertical / 3);
+    expect(JSON.parse(canvas.dataset.bofProcessObservation ?? '{}').camera.stage).toBe('free-fall-observation-closeup');
+    console.info('BOF optical geometry evidence (projection only, not GPU pixels)', JSON.stringify({ wall_z_m: wall.point.z, near_plane_z_m: nearPlaneZ, flow_front_z_m: flowFrontZ, flow_projected_area_px2: projectedArea, flow_projected_bounds_px: [(projected.max.x - projected.min.x) * context.width / 2, (projected.max.y - projected.min.y) * context.height / 2], flow_far_m: camera.far }));
+    viewport.apply({ ...context, snapshot: { state: flowing, view: 'source' } });
+    expect(f.bof.getObjectByName('refractory_vessel')?.visible).toBe(true); expect(f.transport.bofPool.visible).toBe(false);
+    viewport.apply({ ...context, torpedo: { ...returned, stage: 'loaded', status: 'ready' }, snapshot: { state: flowing, view: 'design' } });
+    expect(canvas.dataset.bofProcessActive).toBe('false'); expect(canvas.dataset.bofProcessObservation).toBeUndefined();
+    expect(callback).toHaveBeenLastCalledWith(null, '', context.owner);
+  } finally { viewport.dispose(); controls.dispose(); }
+});

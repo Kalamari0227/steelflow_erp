@@ -14,10 +14,16 @@ async function stop(code) {
   stopping = true;
   controller.abort();
   const stopped = await owner.cleanup();
+  const complete = owner.cleanupVerified === true && stopped.every(resource => resource.terminated);
+  if (!complete || owner.failure) code = 1;
+  if (!complete) {
+    json(join(evidence, 'cleanup.json'), { stopped, complete: false, failure: owner.failure?.message ?? 'Owned descendant termination unverified; runtime retained' });
+    process.exit(code);
+  }
   for (const path of ['dist', 'steelflow.sqlite', 'steelflow.sqlite-wal', 'steelflow.sqlite-shm', 'node-cache', 'bun-cache']) {
     rmSync(join(env.STEELFLOW_E2E_RUN_DIR, path), { recursive: true, force: true });
   }
-  json(join(evidence, 'cleanup.json'), { stopped, complete: true });
+  json(join(evidence, 'cleanup.json'), { stopped, complete, failure: owner.failure?.message });
   process.exit(code);
 }
 process.on('SIGINT', () => void stop(130));

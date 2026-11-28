@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { createServer } from 'node:http';
 import { z } from 'zod';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -139,27 +139,57 @@ describe('loader error normalization', () => {
 
 it('bounds a real HTTP response whose headers arrive but whose body never completes', async () => {
   // Given: only this test's ephemeral listener; no existing service or protected port is touched.
+  const evidence = resolve(process.env.ASSET_LOADER_EVIDENCE_ROOT ?? '', 'http-body-deadline.json');
+  mkdirSync(dirname(evidence), { recursive: true });
   const server = createServer((_request, response) => { response.writeHead(200, { 'content-type': 'model/gltf-binary', 'content-length': String(bytes.byteLength) }); response.flushHeaders(); });
   await new Promise<void>(accept => server.listen(0, '127.0.0.1', accept));
   const address = server.address(); if (!address || typeof address === 'string') throw new RangeError('Owned listener missing');
-  const started = performance.now(), evidence = resolve(process.env.ASSET_LOADER_EVIDENCE_ROOT ?? '', 'http-body-deadline.json');
+  const started = performance.now();
   let rejection: unknown;
-  writeFileSync(evidence, JSON.stringify({ owner: 'T13 loader HTTP deadline test', pid: process.pid, port: address.port, protected_ports_touched: [], deadline_ms: 15000, cleanup: 'closeAllConnections and close in finally' }));
+  writeFileSync(evidence, JSON.stringify({ owner: 'T13 loader HTTP deadline test', pid: process.pid, port: address.port, protected_ports_touched: [], deadline_ms: 15000, phase: 'reading-body', cleanup: 'closeAllConnections and close in finally' }));
   try {
     // When / Then
+    const actualFetch = globalThis.fetch;
+    vi.stubGlobal('fetch', (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => actualFetch(input, { ...init, signal: undefined }));
     const loading = loadAsset(first, lod, { origin: `http://127.0.0.1:${address.port}` });
     rejection = await loading.catch((error: unknown) => error);
+    writeFileSync(evidence, JSON.stringify({ owner: 'T13 loader HTTP deadline test', pid: process.pid, port: address.port, elapsed_ms: performance.now() - started, phase: 'body-settled', code: rejection instanceof AssetLoadError ? rejection.code : undefined, protected_ports_touched: [] }));
     await expect(loading).rejects.toMatchObject({ code: 'network' });
     expect(rejection instanceof AssetLoadError && rejection.cause).toBeInstanceOf(DOMException);
     expect(rejection instanceof AssetLoadError && rejection.cause).toMatchObject({ name: 'TimeoutError' });
     expect(performance.now() - started).toBeGreaterThanOrEqual(14000);
     expect(performance.now() - started).toBeLessThan(19000);
   } finally {
+    writeFileSync(evidence, JSON.stringify({ owner: 'T13 loader HTTP deadline test', pid: process.pid, port: address.port, elapsed_ms: performance.now() - started, phase: 'closing-listener', code: rejection instanceof AssetLoadError ? rejection.code : undefined, protected_ports_touched: [] }));
     server.closeAllConnections(); await new Promise<void>((accept, reject) => server.close(error => error ? reject(error) : accept()));
     const cause = rejection instanceof AssetLoadError ? rejection.cause : undefined;
-    writeFileSync(evidence, JSON.stringify({ owner: 'T13 loader HTTP deadline test', pid: process.pid, port: address.port, elapsed_ms: performance.now() - started, code: rejection instanceof AssetLoadError ? rejection.code : undefined, cause_name: cause instanceof DOMException ? cause.name : undefined, cause_is_domexception: cause instanceof DOMException, listener_closed: !server.listening, protected_ports_touched: [] }));
+    writeFileSync(evidence, JSON.stringify({ owner: 'T13 loader HTTP deadline test', pid: process.pid, port: address.port, elapsed_ms: performance.now() - started, phase: 'complete', code: rejection instanceof AssetLoadError ? rejection.code : undefined, cause_name: cause instanceof DOMException ? cause.name : undefined, cause_is_domexception: cause instanceof DOMException, listener_closed: !server.listening, protected_ports_touched: [] }));
   }
 }, 20000);
+
+it('rejects caller cancellation and closes the real body even when fetch ignores its signal', async () => {
+  const requested = deferred<void>(), controller = new AbortController(), actualFetch = globalThis.fetch;
+  const reason = new DOMException('Owned caller cancellation', 'AbortError');
+  let responseClosed = false;
+  const server = createServer((_request, response) => {
+    response.once('close', () => { responseClosed = true; });
+    response.writeHead(200, { 'content-type': 'model/gltf-binary', 'content-length': String(bytes.byteLength) });
+    response.flushHeaders(); requested.resolve();
+  });
+  await new Promise<void>(accept => server.listen(0, '127.0.0.1', accept));
+  const address = server.address(); if (!address || typeof address === 'string') throw new RangeError('Owned listener missing');
+  vi.stubGlobal('fetch', (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => actualFetch(input, { ...init, signal: undefined }));
+  try {
+    const loading = loadAsset(first, lod, { origin: `http://127.0.0.1:${address.port}`, signal: controller.signal });
+    const rejected = expect(loading).rejects.toMatchObject({ code: 'cancelled', reference: lod.artifact.path, cause: reason });
+    await requested.promise; controller.abort(reason);
+    await rejected;
+    await vi.waitFor(() => expect(responseClosed).toBe(true), { timeout: 1000 });
+  } finally {
+    const closed = new Promise<void>((accept, reject) => server.close(error => error ? reject(error) : accept()));
+    server.closeAllConnections(); await closed;
+  }
+}, 2500);
 
 it.each(['success', 'status404', 'status404-stalled', 'redirect', 'caller-abort'] as const)('settles real HTTP %s without retries, redirect targets or pending bodies', async scenario => {
   // Given

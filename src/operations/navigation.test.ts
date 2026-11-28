@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { WorldSchema } from '../contracts';
-import { cameraScope, connectNavigationUrl, initialNavigation, navigationSearch, parseNavigation, useNavigationStore, validateSelection } from './navigation';
+import { cameraScope, connectNavigationUrl, initialNavigation, navigationSearch, parseNavigation, useNavigationStore, validateSelection, type Navigation } from './navigation';
 import { selectMaterial } from './selectors';
 import { testWorld } from './testWorld';
 
@@ -21,6 +21,65 @@ describe('persistent operations navigation', () => {
     expect(useNavigationStore.getState().level).toBe('equipment');
     expect(fetch).not.toHaveBeenCalled();
     fetch.mockRestore();
+  });
+  it.each([
+    ['scene', 'scene'],
+    ['legacy', 'legacy'],
+    ['scene', 'legacy'],
+    ['legacy', 'scene'],
+    [undefined, undefined],
+    ['scene', undefined],
+    [undefined, 'scene'],
+  ])('preserves current transport %s then %s across navigation and real history restore', async (transport, nextTransport) => {
+    const first: Navigation = {
+      ...initialNavigation,
+      selection: { run_id: 'run-test', material_id: 'MAT-ga', stage_id: 'ironmaking' },
+      level: 'stage',
+      cameraByScope: { 'stage:ironmaking': { position: [10, 20, 30], target: [0, 0, 0], zoom: 1 } },
+      view: '2d',
+    };
+    const second: Navigation = {
+      ...first,
+      selection: { ...first.selection, equipment_id: 'CHARGE-A' },
+      level: 'equipment',
+      followMaterial: true,
+    };
+    const query = (navigation: Navigation, source: string | undefined): string =>
+      `${navigationSearch(navigation)}${source === undefined ? '' : `&transport=${source}`}&unrecognized=drop`;
+    const expectUrl = (source: string | undefined, navigation: Navigation, hash: string): void => {
+      const params = new URLSearchParams(window.location.search);
+      expect(params.get('transport')).toBe(source ?? null);
+      expect([...params.keys()].sort()).toEqual(source === undefined ? ['nav'] : ['nav', 'transport']);
+      expect(JSON.parse(params.get('nav') ?? '')).toEqual({ ...navigation, issue: null });
+      expect(parseNavigation(window.location.search)).toEqual({ navigation, issue: null });
+      expect(window.location.pathname).toBe('/operations');
+      expect(window.location.hash).toBe(hash);
+    };
+    const travel = (direction: 'back' | 'forward'): Promise<void> => new Promise(resolve => {
+      window.addEventListener('popstate', () => resolve(), { once: true });
+      window.history[direction]();
+    });
+    window.history.replaceState(null, '', `/operations${query(first, transport)}#stage`);
+    const disconnect = connectNavigationUrl();
+    try {
+      useNavigationStore.getState().setFollowMaterial(true);
+      const followed = { ...first, followMaterial: true };
+      expectUrl(transport, followed, '#stage');
+      window.history.pushState(null, '', `/operations${query(second, nextTransport)}#equipment`);
+      await travel('back');
+      expectUrl(transport, followed, '#stage');
+      expect(useNavigationStore.getState()).toMatchObject(followed);
+      useNavigationStore.getState().setView('3d');
+      expectUrl(transport, { ...followed, view: '3d' }, '#stage');
+      await travel('forward');
+      expectUrl(nextTransport, second, '#equipment');
+      expect(useNavigationStore.getState()).toMatchObject(second);
+      useNavigationStore.getState().setFollowMaterial(false);
+      expectUrl(nextTransport, { ...second, followMaterial: false }, '#equipment');
+    } finally {
+      disconnect();
+      window.history.replaceState(null, '', '/');
+    }
   });
   it('round trips selection, scope cameras, follow and 2D through the URL', () => {
     const store = useNavigationStore.getState();

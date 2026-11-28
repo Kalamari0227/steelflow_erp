@@ -3,7 +3,7 @@ import { MotionError } from './errors';
 
 const motionIntegers = new Set(['schema_version', 'revision', 'confirmed_sim_ms', 'phase_start_ms', 'phase_end_ms', 'effective_sim_ms', 'at_ms']);
 /** Retain integer lexical strictness before JavaScript erases 1 versus 1.0. */
-export function motionJson(input: string | Uint8Array, scope: 'request' | 'envelope' | 'context' | 'registry' = 'request'): unknown {
+export function motionJson(input: string | Uint8Array, scope: 'request' | 'envelope' | 'context' | 'registry' | 'frame' = 'request'): unknown {
   let raw: string;
   try { raw = typeof input === 'string' ? input : new TextDecoder('utf-8', { fatal: true }).decode(input); }
   catch (error) {
@@ -30,7 +30,7 @@ const snapshotIntegers = new Set([
   'acquired_at_ms', 'released_at_ms', 'eta_ms',
 ]);
 
-function checkIntegerTokens(raw: string, scope: 'request' | 'envelope' | 'context' | 'registry'): void {
+function checkIntegerTokens(raw: string, scope: 'request' | 'envelope' | 'context' | 'registry' | 'frame'): void {
   const tokens = [...raw.matchAll(/"(?:\\.|[^"\\])*"|[{}\[\]:,]|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null/g)].map(match => match[0]);
   let cursor = 0;
   function value(path: readonly string[]): void {
@@ -54,9 +54,10 @@ function checkIntegerTokens(raw: string, scope: 'request' | 'envelope' | 'contex
       cursor++;
     } else if (token !== undefined && /^-?\d/.test(token)) {
       const key = path.at(-1) ?? '';
-      const snapshot = path[0] === 'context' && path[1] === 'snapshot';
-      const world = path[0] === 'context' && path[1] === 'world';
-      const strict = snapshot ? snapshotIntegers.has(key) : !world && motionIntegers.has(key);
+      const snapshot = (path[0] === 'context' && path[1] === 'snapshot') || (scope === 'frame' && path[0] === 'world');
+      const world = (path[0] === 'context' && path[1] === 'world') || (scope === 'frame' && path[0] === 'layout');
+      const frameInteger = scope === 'frame' && path[0] === 'world' && (key === 'schema_version' || (path[1] === 'kpis' && key !== 'run_id'));
+      const strict = frameInteger || (snapshot ? snapshotIntegers.has(key) : !world && motionIntegers.has(key));
       if (strict && !/^-?(?:0|[1-9]\d*)$/.test(token)) throw new MotionError('invalid_contract', path.join('.'));
     }
   }

@@ -1,0 +1,1 @@
+export function verifyAllocationBoundary(root: string): Promise<{ readonly cases: readonly { readonly mode: string; readonly rejection: string; readonly genuine_marker_unchanged: boolean; readonly storage_run_id: string; readonly stdout: string; readonly stderr: string }[] }>;

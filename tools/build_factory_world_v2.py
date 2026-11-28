@@ -30,7 +30,8 @@ def guarded_output(path: Path, replace_owned: bool) -> Path:
         require(not ancestor.is_symlink(),'output_symlink',str(ancestor))
     candidate=candidate.resolve()
     protected=(ROOT/'shared/factory-layout.json',ROOT/'shared/factory-campus.json',
-               ROOT/'shared/coverage-registry.json',ROOT/'shared/asset-requirements.json')
+               ROOT/'shared/coverage-registry.json',ROOT/'shared/asset-requirements.json',
+               ROOT/'shared/factory-world-v2.json')
     require(candidate.resolve() not in protected,'protected_output',str(candidate))
     if candidate.exists():
         require(replace_owned and candidate.is_relative_to(ROOT/'.omo/evidence'),'output_exists',str(candidate))
@@ -60,6 +61,8 @@ def publish(path: Path, raw: bytes, replace_owned: bool) -> None:
 def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--profile', choices=('factory-world-v2', 'miniature-world-v1'),
+                        default='factory-world-v2')
     parser.add_argument('--replace-owned',action='store_true',help='Replace only matching marker+bytes under .omo/evidence')
     args=parser.parse_args()
     output=guarded_output(args.output,args.replace_owned)
@@ -69,12 +72,15 @@ def main() -> int:
         require(not companion.is_symlink(),'output_symlink',str(companion))
         require(not companion.exists() or (args.replace_owned and output.exists()),'output_exists',str(companion))
     requirements=LayoutRequirements.read(ROOT)
-    raw=assemble(ROOT).model_dump_json(indent=2).encode('utf8')+b'\n'
+    raw=assemble(ROOT, profile=args.profile).model_dump_json(indent=2).encode('utf8')+b'\n'
     proof=validate_factory_layout(raw,requirements)
     report={'raw_sha256':proof.raw_sha256,'requirements_sha256':proof.requirements_sha256,
         'requirement_sources':dict(requirements.source_hashes),'coverage':dict(proof.coverage),
         'swept_checks':proof.swept_checks,'registered_crossings':proof.registered_crossings,
         'boundary':'synthetic design admission; not engineering certification, GLB fit or dynamic reservation execution'}
+    if args.profile == 'miniature-world-v1':
+        from tools.factory_world.miniature_admission import admit_miniature
+        report['miniature'] = admit_miniature(raw, ROOT)
     publish(output,raw,args.replace_owned)
     publish(proof_path,(json.dumps(report,indent=2)+'\n').encode(),args.replace_owned)
     publish(marker,(json.dumps({'generator':'factory-world-v2','path':str(output),'sha256':proof.raw_sha256},indent=2)+'\n').encode(),args.replace_owned)

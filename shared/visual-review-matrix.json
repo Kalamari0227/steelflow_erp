@@ -45908,7 +45908,14 @@
         "scope:sea:unload-survey",
         "scope:sea:voyage",
         "scope:ti-purchased-ingot",
-        "scope:uniform-fidelity"
+        "scope:uniform-fidelity",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:slab"
@@ -46060,7 +46067,14 @@
         "scope:sea:unload-survey",
         "scope:sea:voyage",
         "scope:ti-purchased-ingot",
-        "scope:uniform-fidelity"
+        "scope:uniform-fidelity",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:bloom"
@@ -46212,7 +46226,14 @@
         "scope:sea:unload-survey",
         "scope:sea:voyage",
         "scope:ti-purchased-ingot",
-        "scope:uniform-fidelity"
+        "scope:uniform-fidelity",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:billet"
@@ -46370,7 +46391,14 @@
         "src:hr-04",
         "src:hr-05",
         "src:hr-06",
-        "src:hr-07"
+        "src:hr-07",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:hr"
@@ -46532,7 +46560,14 @@
         "src:plate-08",
         "src:plate-gas-cut",
         "src:plate-marking",
-        "src:plate-ultrasonic"
+        "src:plate-ultrasonic",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:plate"
@@ -46692,7 +46727,14 @@
         "src:wire-06",
         "src:wire-07",
         "src:wire-08",
-        "src:wire-shears"
+        "src:wire-shears",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:wire"
@@ -46857,7 +46899,14 @@
         "src:cr-08",
         "src:cr-09",
         "src:cr-cold-mill-output-cutter",
-        "src:cr-finished-output-cutter"
+        "src:cr-finished-output-cutter",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:cr"
@@ -47023,7 +47072,14 @@
         "src:gi-08",
         "src:gi-09",
         "src:gi-coating-cooling",
-        "src:hotdip-output-cutter"
+        "src:hotdip-output-cutter",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:gi"
@@ -47190,7 +47246,14 @@
         "src:ga-09",
         "src:ga-10",
         "src:ga-coating-cooling",
-        "src:hotdip-output-cutter"
+        "src:hotdip-output-cutter",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:ga"
@@ -47357,7 +47420,14 @@
         "src:hgi-09",
         "src:hgi-coating-cooling",
         "src:hgi-hr-feed",
-        "src:hgi-output-cutter"
+        "src:hgi-output-cutter",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:hgi"
@@ -47523,7 +47593,14 @@
         "src:eg-08",
         "src:eg-09",
         "src:eg-output-cutter",
-        "src:eg-oven-cooler"
+        "src:eg-oven-cooler",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:eg"
@@ -47693,7 +47770,14 @@
         "src:go-basecoat-output-cutter",
         "src:go-domain-refinement",
         "src:go-finished-output-cutter",
-        "src:go-pickling-output-cutter"
+        "src:go-pickling-output-cutter",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:go"
@@ -47860,7 +47944,14 @@
         "src:ngo-drying",
         "src:ngo-electrocleaning",
         "src:ngo-finished-output-cutter",
-        "src:ngo-pickling-output-cutter"
+        "src:ngo-pickling-output-cutter",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:ngo"
@@ -48028,7 +48119,14 @@
         "src:sts-hr-12",
         "src:sts-hr-13",
         "src:sts-looper",
-        "src:sts-shot-blasting"
+        "src:sts-shot-blasting",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:sts-hr"
@@ -48191,7 +48289,14 @@
         "src:sts-cr-08",
         "src:sts-cr-09",
         "src:sts-looper",
-        "src:sts-welder"
+        "src:sts-welder",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:sts-cr"
@@ -48353,7 +48458,14 @@
         "src:sts-plate-08",
         "src:sts-plate-09",
         "src:sts-plate-10",
-        "src:sts-plate-11"
+        "src:sts-plate-11",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:sts-plate"
@@ -48512,7 +48624,14 @@
         "src:ti-hr-05",
         "src:ti-hr-06",
         "src:ti-hr-07",
-        "src:ti-hr-08"
+        "src:ti-hr-08",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:ti-hr"
@@ -48674,7 +48793,14 @@
         "src:ti-cr-08",
         "src:ti-cr-09",
         "src:ti-stl-skelp",
-        "src:ti-tll-coil"
+        "src:ti-tll-coil",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:ti-cr"
@@ -48836,7 +48962,14 @@
         "src:ti-sheet-07",
         "src:ti-sheet-08",
         "src:ti-sheet-09",
-        "src:ti-shl-sheet"
+        "src:ti-shl-sheet",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:ti-sheet"
@@ -48996,7 +49129,14 @@
         "src:ti-plate-05",
         "src:ti-plate-06",
         "src:ti-plate-07",
-        "src:ti-plate-08"
+        "src:ti-plate-08",
+        "scope:fleet:dump-truck",
+        "scope:fleet:overhead-crane",
+        "scope:fleet:port-crane",
+        "scope:fleet:railcar-bulk",
+        "scope:fleet:railcar-coil",
+        "scope:fleet:ship-bulk",
+        "scope:handling:receiving-cradle"
       ],
       "qa_row_ids": [
         "qa:approved-product:ti-plate"
@@ -57325,6 +57465,1687 @@
       ],
       "family_ids": [
         "campus"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:qa:scope:fleet:dump-truck",
+      "target_id": "scope:fleet:dump-truck",
+      "profile": "reference_link",
+      "requirement_ids": [
+        "scope:fleet:dump-truck"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:dump-truck"
+      ],
+      "policy_ids": [],
+      "family_ids": [],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:qa:scope:fleet:ship-bulk",
+      "target_id": "scope:fleet:ship-bulk",
+      "profile": "reference_link",
+      "requirement_ids": [
+        "scope:fleet:ship-bulk"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:ship-bulk"
+      ],
+      "policy_ids": [],
+      "family_ids": [],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:qa:scope:fleet:overhead-crane",
+      "target_id": "scope:fleet:overhead-crane",
+      "profile": "reference_link",
+      "requirement_ids": [
+        "scope:fleet:overhead-crane"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:overhead-crane"
+      ],
+      "policy_ids": [],
+      "family_ids": [],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:qa:scope:fleet:port-crane",
+      "target_id": "scope:fleet:port-crane",
+      "profile": "reference_link",
+      "requirement_ids": [
+        "scope:fleet:port-crane"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:port-crane"
+      ],
+      "policy_ids": [],
+      "family_ids": [],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:qa:scope:fleet:railcar-coil",
+      "target_id": "scope:fleet:railcar-coil",
+      "profile": "reference_link",
+      "requirement_ids": [
+        "scope:fleet:railcar-coil"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:railcar-coil"
+      ],
+      "policy_ids": [],
+      "family_ids": [],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:qa:scope:fleet:railcar-bulk",
+      "target_id": "scope:fleet:railcar-bulk",
+      "profile": "reference_link",
+      "requirement_ids": [
+        "scope:fleet:railcar-bulk"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:railcar-bulk"
+      ],
+      "policy_ids": [],
+      "family_ids": [],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:qa:scope:handling:receiving-cradle",
+      "target_id": "scope:handling:receiving-cradle",
+      "profile": "reference_link",
+      "requirement_ids": [
+        "scope:handling:receiving-cradle"
+      ],
+      "qa_row_ids": [
+        "qa:scope:handling:receiving-cradle"
+      ],
+      "policy_ids": [],
+      "family_ids": [],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-CR-02:v1",
+      "target_id": "policy:equipment:finishing:CS-CR-02:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:uncoiler"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:uncoiler"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-CR-02:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-CR-03:v1",
+      "target_id": "policy:equipment:finishing:CS-CR-03:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:pickling"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:pickling"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-CR-03:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-CR-04:v1",
+      "target_id": "policy:equipment:finishing:CS-CR-04:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:cold_mill"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:cold_mill"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-CR-04:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-CR-05:v1",
+      "target_id": "policy:equipment:finishing:CS-CR-05:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:electrocleaning"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:electrocleaning"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-CR-05:v1"
+      ],
+      "family_ids": [
+        "finishing"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-CR-06:v1",
+      "target_id": "policy:equipment:finishing:CS-CR-06:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:annealing"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:annealing"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-CR-06:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-CR-09:v1",
+      "target_id": "policy:equipment:finishing:CS-CR-09:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:coiler"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:coiler"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-CR-09:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "hot-rolling",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-EG-02:v1",
+      "target_id": "policy:equipment:finishing:CS-EG-02:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:uncoiler"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:uncoiler"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-EG-02:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-EG-04:v1",
+      "target_id": "policy:equipment:finishing:CS-EG-04:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:electrocleaning"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:electrocleaning"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-EG-04:v1"
+      ],
+      "family_ids": [
+        "finishing"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-EG-07:v1",
+      "target_id": "policy:equipment:finishing:CS-EG-07:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:coating"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:coating"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-EG-07:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-EG-09:v1",
+      "target_id": "policy:equipment:finishing:CS-EG-09:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:coiler"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:coiler"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-EG-09:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "hot-rolling",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GA-02:v1",
+      "target_id": "policy:equipment:finishing:CS-GA-02:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:uncoiler"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:uncoiler"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GA-02:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GA-04:v1",
+      "target_id": "policy:equipment:finishing:CS-GA-04:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:annealing"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:annealing"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GA-04:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GA-05:v1",
+      "target_id": "policy:equipment:finishing:CS-GA-05:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:galvanizing"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:galvanizing"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GA-05:v1"
+      ],
+      "family_ids": [
+        "finishing"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GA-06:v1",
+      "target_id": "policy:equipment:finishing:CS-GA-06:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:alloying"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:alloying"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GA-06:v1"
+      ],
+      "family_ids": [
+        "finishing"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GA-08:v1",
+      "target_id": "policy:equipment:finishing:CS-GA-08:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:coating"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:coating"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GA-08:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GA-10:v1",
+      "target_id": "policy:equipment:finishing:CS-GA-10:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:coiler"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:coiler"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GA-10:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "hot-rolling",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GI-02:v1",
+      "target_id": "policy:equipment:finishing:CS-GI-02:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:uncoiler"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:uncoiler"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GI-02:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GI-04:v1",
+      "target_id": "policy:equipment:finishing:CS-GI-04:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:annealing"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:annealing"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GI-04:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GI-05:v1",
+      "target_id": "policy:equipment:finishing:CS-GI-05:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:galvanizing"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:galvanizing"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GI-05:v1"
+      ],
+      "family_ids": [
+        "finishing"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GI-07:v1",
+      "target_id": "policy:equipment:finishing:CS-GI-07:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:coating"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:coating"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GI-07:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GI-09:v1",
+      "target_id": "policy:equipment:finishing:CS-GI-09:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:coiler"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:coiler"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GI-09:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "hot-rolling",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GO-02:v1",
+      "target_id": "policy:equipment:finishing:CS-GO-02:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:uncoiler"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:uncoiler"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GO-02:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GO-03:v1",
+      "target_id": "policy:equipment:finishing:CS-GO-03:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:annealing"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:annealing"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GO-03:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GO-04:v1",
+      "target_id": "policy:equipment:finishing:CS-GO-04:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:pickling"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:pickling"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GO-04:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GO-05:v1",
+      "target_id": "policy:equipment:finishing:CS-GO-05:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:cold_mill"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:cold_mill"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GO-05:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GO-06:v1",
+      "target_id": "policy:equipment:finishing:CS-GO-06:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:decarburizing"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:decarburizing"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GO-06:v1"
+      ],
+      "family_ids": [
+        "finishing"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GO-07:v1",
+      "target_id": "policy:equipment:finishing:CS-GO-07:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:heat_treatment"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:heat_treatment"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GO-07:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "hot-rolling",
+        "stainless"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GO-08:v1",
+      "target_id": "policy:equipment:finishing:CS-GO-08:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:annealing"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:annealing"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GO-08:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GO-10:v1",
+      "target_id": "policy:equipment:finishing:CS-GO-10:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:inspection"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:inspection"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GO-10:v1"
+      ],
+      "family_ids": [
+        "campus",
+        "finishing"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-GO-11:v1",
+      "target_id": "policy:equipment:finishing:CS-GO-11:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:coiler"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:coiler"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-GO-11:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "hot-rolling",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-HGI-02:v1",
+      "target_id": "policy:equipment:finishing:CS-HGI-02:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:uncoiler"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:uncoiler"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-HGI-02:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-HGI-04:v1",
+      "target_id": "policy:equipment:finishing:CS-HGI-04:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:annealing"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:annealing"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-HGI-04:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-HGI-05:v1",
+      "target_id": "policy:equipment:finishing:CS-HGI-05:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:galvanizing"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:galvanizing"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-HGI-05:v1"
+      ],
+      "family_ids": [
+        "finishing"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-HGI-07:v1",
+      "target_id": "policy:equipment:finishing:CS-HGI-07:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:coating"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:coating"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-HGI-07:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-HGI-09:v1",
+      "target_id": "policy:equipment:finishing:CS-HGI-09:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:coiler"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:coiler"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-HGI-09:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "hot-rolling",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-NGO-02:v1",
+      "target_id": "policy:equipment:finishing:CS-NGO-02:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:uncoiler"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:uncoiler"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-NGO-02:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-NGO-03:v1",
+      "target_id": "policy:equipment:finishing:CS-NGO-03:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:annealing"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:annealing"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-NGO-03:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-NGO-04:v1",
+      "target_id": "policy:equipment:finishing:CS-NGO-04:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:pickling"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:pickling"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-NGO-04:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-NGO-05:v1",
+      "target_id": "policy:equipment:finishing:CS-NGO-05:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:cold_mill"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:cold_mill"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-NGO-05:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-NGO-06:v1",
+      "target_id": "policy:equipment:finishing:CS-NGO-06:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:annealing"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:annealing"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-NGO-06:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-NGO-07:v1",
+      "target_id": "policy:equipment:finishing:CS-NGO-07:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:coating"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:coating"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-NGO-07:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "stainless"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:equipment:finishing:CS-NGO-08:v1",
+      "target_id": "policy:equipment:finishing:CS-NGO-08:v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:asset-family:coiler"
+      ],
+      "qa_row_ids": [
+        "qa:scope:asset-family:coiler"
+      ],
+      "policy_ids": [
+        "policy:equipment:finishing:CS-NGO-08:v1"
+      ],
+      "family_ids": [
+        "finishing",
+        "hot-rolling",
+        "stainless",
+        "titanium"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:fleet:dump-truck",
+      "target_id": "policy:fleet:dump-truck",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:dump-truck",
+        "scope:fleet:truck"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:dump-truck",
+        "qa:scope:fleet:truck"
+      ],
+      "policy_ids": [
+        "policy:fleet:dump-truck"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:fleet:overhead-crane",
+      "target_id": "policy:fleet:overhead-crane",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:crane",
+        "scope:fleet:overhead-crane"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:crane",
+        "qa:scope:fleet:overhead-crane"
+      ],
+      "policy_ids": [
+        "policy:fleet:overhead-crane"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:fleet:port-crane",
+      "target_id": "policy:fleet:port-crane",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:crane",
+        "scope:fleet:port-crane"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:crane",
+        "qa:scope:fleet:port-crane"
+      ],
+      "policy_ids": [
+        "policy:fleet:port-crane"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:policy:campus:receiving-cradle:coil-v1",
+      "target_id": "policy:campus:receiving-cradle:coil-v1",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:handling:receiving-cradle"
+      ],
+      "qa_row_ids": [
+        "qa:scope:handling:receiving-cradle"
+      ],
+      "policy_ids": [
+        "policy:campus:receiving-cradle:coil-v1"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:binding:variant:fleet:truck:dump",
+      "target_id": "variant:fleet:truck:dump",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:dump-truck",
+        "scope:fleet:truck"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:dump-truck",
+        "qa:scope:fleet:truck"
+      ],
+      "policy_ids": [
+        "policy:fleet:dump-truck"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:binding:variant:fleet:ship:bulk",
+      "target_id": "variant:fleet:ship:bulk",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:ship",
+        "scope:fleet:ship-bulk"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:ship",
+        "qa:scope:fleet:ship-bulk"
+      ],
+      "policy_ids": [
+        "policy:fleet:ship"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:binding:variant:fleet:crane:overhead",
+      "target_id": "variant:fleet:crane:overhead",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:crane",
+        "scope:fleet:overhead-crane"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:crane",
+        "qa:scope:fleet:overhead-crane"
+      ],
+      "policy_ids": [
+        "policy:fleet:overhead-crane"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:binding:variant:fleet:crane:port",
+      "target_id": "variant:fleet:crane:port",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:crane",
+        "scope:fleet:port-crane"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:crane",
+        "qa:scope:fleet:port-crane"
+      ],
+      "policy_ids": [
+        "policy:fleet:port-crane"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:binding:variant:fleet:railcar:coil",
+      "target_id": "variant:fleet:railcar:coil",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:railcar",
+        "scope:fleet:railcar-coil"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:railcar",
+        "qa:scope:fleet:railcar-coil"
+      ],
+      "policy_ids": [
+        "policy:fleet:railcar"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:binding:variant:fleet:railcar:bulk",
+      "target_id": "variant:fleet:railcar:bulk",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:railcar",
+        "scope:fleet:railcar-bulk"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:railcar",
+        "qa:scope:fleet:railcar-bulk"
+      ],
+      "policy_ids": [
+        "policy:fleet:railcar"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:binding:variant:campus:receiving-cradle:coil",
+      "target_id": "variant:campus:receiving-cradle:coil",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:handling:receiving-cradle"
+      ],
+      "qa_row_ids": [
+        "qa:scope:handling:receiving-cradle"
+      ],
+      "policy_ids": [
+        "policy:campus:receiving-cradle:coil-v1"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:placement:planned:scope:fleet:dump-truck",
+      "target_id": "planned:scope:fleet:dump-truck",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:dump-truck",
+        "scope:fleet:truck"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:dump-truck",
+        "qa:scope:fleet:truck"
+      ],
+      "policy_ids": [
+        "policy:fleet:dump-truck"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:placement:planned:scope:fleet:ship-bulk",
+      "target_id": "planned:scope:fleet:ship-bulk",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:ship",
+        "scope:fleet:ship-bulk"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:ship",
+        "qa:scope:fleet:ship-bulk"
+      ],
+      "policy_ids": [
+        "policy:fleet:ship"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:placement:planned:scope:fleet:overhead-crane",
+      "target_id": "planned:scope:fleet:overhead-crane",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:crane",
+        "scope:fleet:overhead-crane"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:crane",
+        "qa:scope:fleet:overhead-crane"
+      ],
+      "policy_ids": [
+        "policy:fleet:overhead-crane"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:placement:planned:scope:fleet:port-crane",
+      "target_id": "planned:scope:fleet:port-crane",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:crane",
+        "scope:fleet:port-crane"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:crane",
+        "qa:scope:fleet:port-crane"
+      ],
+      "policy_ids": [
+        "policy:fleet:port-crane"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:placement:planned:scope:fleet:railcar-coil",
+      "target_id": "planned:scope:fleet:railcar-coil",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:railcar",
+        "scope:fleet:railcar-coil"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:railcar",
+        "qa:scope:fleet:railcar-coil"
+      ],
+      "policy_ids": [
+        "policy:fleet:railcar"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:placement:planned:scope:fleet:railcar-bulk",
+      "target_id": "planned:scope:fleet:railcar-bulk",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:fleet:railcar",
+        "scope:fleet:railcar-bulk"
+      ],
+      "qa_row_ids": [
+        "qa:scope:fleet:railcar",
+        "qa:scope:fleet:railcar-bulk"
+      ],
+      "policy_ids": [
+        "policy:fleet:railcar"
+      ],
+      "family_ids": [
+        "transport"
+      ],
+      "source_ids": [
+        "scope:approved-plan"
+      ],
+      "review": {
+        "status": "pending",
+        "evidence": []
+      }
+    },
+    {
+      "id": "visual:placement:planned:scope:handling:receiving-cradle",
+      "target_id": "planned:scope:handling:receiving-cradle",
+      "profile": "physical_asset",
+      "requirement_ids": [
+        "scope:handling:receiving-cradle"
+      ],
+      "qa_row_ids": [
+        "qa:scope:handling:receiving-cradle"
+      ],
+      "policy_ids": [
+        "policy:campus:receiving-cradle:coil-v1"
+      ],
+      "family_ids": [
+        "transport"
       ],
       "source_ids": [
         "scope:approved-plan"

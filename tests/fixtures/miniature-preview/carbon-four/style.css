@@ -1,0 +1,16 @@
+[data-testid="carbon-four-panel"] { color:#172e3c; background:#f6f8fa; max-width:1280px; margin:0 auto; padding:20px; font:15px/1.5 system-ui,sans-serif; }
+[data-testid="carbon-four-panel"] h1 { font-size:24px; margin:0 0 12px; }
+[data-testid="carbon-four-panel"] .four-controls { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin:16px 0; }
+[data-testid="carbon-four-panel"] label { display:flex; flex-direction:column; gap:4px; min-width:100px; max-width:100%; }
+[data-testid="carbon-four-panel"] button, [data-testid="carbon-four-panel"] select, #carbon-four-open { min-height:40px; max-width:100%; border:1px solid #526b7c; border-radius:4px; background:#fff; color:#172e3c; padding:7px 12px; font:inherit; }
+[data-testid="carbon-four-panel"] button { min-width:80px; cursor:pointer; }
+[data-testid="carbon-four-panel"] button:disabled { color:#526575; background:#e6ecf0; cursor:default; }
+[data-testid="carbon-four-panel"] :focus-visible, #carbon-four-open:focus-visible { outline:3px solid #005fa3; outline-offset:3px; }
+[data-testid="carbon-four-panel"] output { display:block; min-height:24px; font-variant-numeric:tabular-nums; }
+[data-testid="carbon-four-panel"] [role="alert"] { color:#a21b15; min-height:24px; overflow-wrap:anywhere; }
+[data-testid="carbon-four-panel"] canvas { display:block; max-width:100%; border:1px solid #7c909e; }
+#carbon-four-navigation { padding:12px 20px; background:#f6f8fa; color:#172e3c; }
+[hidden] { display:none !important; }
+
+[data-testid="carbon-four-panel"] pre { white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto;padding:8px;background:#fff;border:1px solid #7c909e; }
+[data-testid="carbon-four-panel"] [data-testid="carbon-four-status"] {font-size:18px;font-weight:600;}

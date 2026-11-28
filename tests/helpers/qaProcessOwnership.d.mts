@@ -1,0 +1,1 @@
+export function verifyProcessIdentityBoundary(root: string): Promise<{ readonly results: readonly { readonly phase: string; readonly foreign_pid: number; readonly foreign_survived: boolean; readonly cleanup_unverified: boolean; readonly error?: string }[]; readonly qualification: string; readonly stdout: string; readonly stderr: string }>;

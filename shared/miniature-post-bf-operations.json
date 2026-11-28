@@ -1,0 +1,1528 @@
+{
+  "schema_version": 1,
+  "authority": "isolated_scheduler_fixture",
+  "live_execution": false,
+  "physical_path_admitted": false,
+  "run_id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3",
+  "evidence_path": ".artifacts/runs/079337ea-0e74-40b1-a409-7dd70c1542a4/evidence/postbf-isolated-operations.json",
+  "evidence_sha256": "a9cca8e90ea9523728b625a61628e24688b6db522bc85959fe143cdc517247bc",
+  "source_hashes": {
+    "backend/app/data/operations_routes.json": "249afb25771f6b4659e7e7cb681f947cce1a095241af9bfe82800f4acd1f1d25",
+    "shared/factory-layout.json": "6f399dba3052095d78ac6a9c458f0c8cb5790b413a868892a99ccbe8a5d3dc01",
+    "shared/miniature-route-topology.json": "3528d27d9c75ff50b9968b37f141d7d88ffc5963a7b7fdedeb5c03efdc0c65f6",
+    "backend/app/operations/fixtures.py": "cade4b3dcc7e801bf339d7f2fd350fc11f05c37fb4bd4cf960eb983225b4534e",
+    "backend/app/operations/service.py": "7b9a7c8f1f5914b2898e1c8022b97d63178a0efc938487c6c47d0b9eaad9c733",
+    "backend/app/operations/engine.py": "bc7bf612665ee5d005633d7413398dcc19f60c11c9fa63cc7b80de2337b707b9",
+    "backend/app/operations/lineage.py": "bbbf3837f80a8a80c4a24616efeedc567e108786ac8b516a9e89f28bb09d2f5a",
+    "backend/app/operations/transport.py": "6d9f2bab525bf0f51253e2127a1cdad42a837931afac8fce68fa0543e339be8e",
+    "backend/app/operations/travel.py": "3a298cad4f2d9c8abd3337c400a72f918fcc908c0f6390a87da25a136bbc4689",
+    "backend/app/operations/contracts.py": "5b0a04e82dcfba422139f679ab829bd848d0bae6c2b202ad3ce842c81589b759",
+    "backend/app/operations/stock.py": "f86da4d161c5cc14c23d90a5d763a275a74337abbd6af8a7144f3275583fdddc",
+    "backend/app/operations/stock_contracts.py": "a3016b9e6d89390cc680cee7893c265c013be0a7c7cefd7bee6d22518a97c946",
+    "backend/app/operations/batches.py": "9ee5c623a3a7bd8f99eb6a5a5365a5b7d031638161ace9de7ce757e7b264dbea",
+    "backend/app/operations/events.py": "46983d491e99e843177759e3ba06990ecf3c5711f74dbc9256b03b4631ec040d",
+    "backend/app/operations/route_entry_policy.py": "cc2aad66f8fc8987320afaa2c78570505e516bf3c5f8271b169a57dcb0985366"
+  },
+  "units": [
+    {
+      "product_id": "billet",
+      "material_id": "MAT-billet-01",
+      "input_version_id": "MAT-billet-01:V02",
+      "hot_metal_version_id": "MAT-billet-01:V03",
+      "bof_output_version_id": "MAT-billet-01:V04",
+      "transfer_id": "TR-PROC-MAT-billet-01-billet:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 0,
+      "bof_wait_ms": 0,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000110",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 8000,
+          "process_id": "PROC-MAT-billet-01-billet:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000149",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 14000,
+          "process_id": "PROC-MAT-billet-01-billet:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000150",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 14000,
+          "process_id": "PROC-MAT-billet-01-billet:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000152",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 14000,
+          "process_id": "PROC-MAT-billet-01-billet:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000153",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 14000,
+          "process_id": "PROC-MAT-billet-01-billet:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000157",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 15000,
+          "process_id": "PROC-MAT-billet-01-billet:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000191",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 18000,
+          "process_id": "PROC-MAT-billet-01-billet:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000194",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 19000,
+          "process_id": "PROC-MAT-billet-01-billet:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000195",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 19000,
+          "process_id": "PROC-MAT-billet-01-billet:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000238",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 25000,
+          "process_id": "PROC-MAT-billet-01-billet:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000239",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 25000,
+          "process_id": "PROC-MAT-billet-01-billet:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    },
+    {
+      "product_id": "bloom",
+      "material_id": "MAT-bloom-01",
+      "input_version_id": "MAT-bloom-01:V02",
+      "hot_metal_version_id": "MAT-bloom-01:V03",
+      "bof_output_version_id": "MAT-bloom-01:V04",
+      "transfer_id": "TR-PROC-MAT-bloom-01-bloom:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 0,
+      "bof_wait_ms": 0,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000154",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 14000,
+          "process_id": "PROC-MAT-bloom-01-bloom:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000196",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 20000,
+          "process_id": "PROC-MAT-bloom-01-bloom:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000197",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 20000,
+          "process_id": "PROC-MAT-bloom-01-bloom:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000201",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 20000,
+          "process_id": "PROC-MAT-bloom-01-bloom:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000202",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 20000,
+          "process_id": "PROC-MAT-bloom-01-bloom:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000218",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 21000,
+          "process_id": "PROC-MAT-bloom-01-bloom:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000237",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 24000,
+          "process_id": "PROC-MAT-bloom-01-bloom:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000241",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 25000,
+          "process_id": "PROC-MAT-bloom-01-bloom:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000257",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 25000,
+          "process_id": "PROC-MAT-bloom-01-bloom:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000300",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 31000,
+          "process_id": "PROC-MAT-bloom-01-bloom:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000301",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 31000,
+          "process_id": "PROC-MAT-bloom-01-bloom:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    },
+    {
+      "product_id": "cr",
+      "material_id": "MAT-cr-01",
+      "input_version_id": "MAT-cr-01:V02",
+      "hot_metal_version_id": "MAT-cr-01:V03",
+      "bof_output_version_id": "MAT-cr-01:V04",
+      "transfer_id": "TR-PROC-MAT-cr-01-cr:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 4000,
+      "bof_wait_ms": 0,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000215",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 20000,
+          "process_id": "PROC-MAT-cr-01-cr:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000259",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 26000,
+          "process_id": "PROC-MAT-cr-01-cr:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000260",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 26000,
+          "process_id": "PROC-MAT-cr-01-cr:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000287",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 30000,
+          "process_id": "PROC-MAT-cr-01-cr:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000288",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 30000,
+          "process_id": "PROC-MAT-cr-01-cr:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000303",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 31000,
+          "process_id": "PROC-MAT-cr-01-cr:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000328",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 34000,
+          "process_id": "PROC-MAT-cr-01-cr:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000334",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 35000,
+          "process_id": "PROC-MAT-cr-01-cr:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000349",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 35000,
+          "process_id": "PROC-MAT-cr-01-cr:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000387",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 41000,
+          "process_id": "PROC-MAT-cr-01-cr:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000388",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 41000,
+          "process_id": "PROC-MAT-cr-01-cr:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    },
+    {
+      "product_id": "eg",
+      "material_id": "MAT-eg-01",
+      "input_version_id": "MAT-eg-01:V02",
+      "hot_metal_version_id": "MAT-eg-01:V03",
+      "bof_output_version_id": "MAT-eg-01:V04",
+      "transfer_id": "TR-PROC-MAT-eg-01-eg:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 3000,
+      "bof_wait_ms": 1000,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000263",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 26000,
+          "process_id": "PROC-MAT-eg-01-eg:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000308",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 32000,
+          "process_id": "PROC-MAT-eg-01-eg:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000309",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 32000,
+          "process_id": "PROC-MAT-eg-01-eg:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000338",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 35000,
+          "process_id": "PROC-MAT-eg-01-eg:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000339",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 35000,
+          "process_id": "PROC-MAT-eg-01-eg:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000352",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 36000,
+          "process_id": "PROC-MAT-eg-01-eg:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000372",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 39000,
+          "process_id": "PROC-MAT-eg-01-eg:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000374",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 40000,
+          "process_id": "PROC-MAT-eg-01-eg:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000391",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 41000,
+          "process_id": "PROC-MAT-eg-01-eg:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000432",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 47000,
+          "process_id": "PROC-MAT-eg-01-eg:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000433",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 47000,
+          "process_id": "PROC-MAT-eg-01-eg:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    },
+    {
+      "product_id": "ga",
+      "material_id": "MAT-ga-01",
+      "input_version_id": "MAT-ga-01:V02",
+      "hot_metal_version_id": "MAT-ga-01:V03",
+      "bof_output_version_id": "MAT-ga-01:V04",
+      "transfer_id": "TR-PROC-MAT-ga-01-ga:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 2000,
+      "bof_wait_ms": 2000,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000321",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 32000,
+          "process_id": "PROC-MAT-ga-01-ga:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000366",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 38000,
+          "process_id": "PROC-MAT-ga-01-ga:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000367",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 38000,
+          "process_id": "PROC-MAT-ga-01-ga:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000377",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 40000,
+          "process_id": "PROC-MAT-ga-01-ga:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000378",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 40000,
+          "process_id": "PROC-MAT-ga-01-ga:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000390",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 41000,
+          "process_id": "PROC-MAT-ga-01-ga:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000412",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 44000,
+          "process_id": "PROC-MAT-ga-01-ga:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000416",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 45000,
+          "process_id": "PROC-MAT-ga-01-ga:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000442",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 47000,
+          "process_id": "PROC-MAT-ga-01-ga:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000488",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 53000,
+          "process_id": "PROC-MAT-ga-01-ga:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000489",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 53000,
+          "process_id": "PROC-MAT-ga-01-ga:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    },
+    {
+      "product_id": "ga",
+      "material_id": "MAT-ga-02",
+      "input_version_id": "MAT-ga-02:V02",
+      "hot_metal_version_id": "MAT-ga-02:V03",
+      "bof_output_version_id": "MAT-ga-02:V04",
+      "transfer_id": "TR-PROC-MAT-ga-02-ga:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 11000,
+      "bof_wait_ms": 0,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000369",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 38000,
+          "process_id": "PROC-MAT-ga-02-ga:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000409",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 44000,
+          "process_id": "PROC-MAT-ga-02-ga:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000410",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 44000,
+          "process_id": "PROC-MAT-ga-02-ga:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000506",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 55000,
+          "process_id": "PROC-MAT-ga-02-ga:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000507",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 55000,
+          "process_id": "PROC-MAT-ga-02-ga:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000521",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 56000,
+          "process_id": "PROC-MAT-ga-02-ga:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000538",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 59000,
+          "process_id": "PROC-MAT-ga-02-ga:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000543",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 60000,
+          "process_id": "PROC-MAT-ga-02-ga:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000552",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 60000,
+          "process_id": "PROC-MAT-ga-02-ga:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000587",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 66000,
+          "process_id": "PROC-MAT-ga-02-ga:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000588",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 66000,
+          "process_id": "PROC-MAT-ga-02-ga:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    },
+    {
+      "product_id": "ga",
+      "material_id": "MAT-ga-03",
+      "input_version_id": "MAT-ga-03:V02",
+      "hot_metal_version_id": "MAT-ga-03:V03",
+      "bof_output_version_id": "MAT-ga-03:V04",
+      "transfer_id": "TR-PROC-MAT-ga-03-ga:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 10000,
+      "bof_wait_ms": 1000,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000413",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 44000,
+          "process_id": "PROC-MAT-ga-03-ga:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000453",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 50000,
+          "process_id": "PROC-MAT-ga-03-ga:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000454",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 50000,
+          "process_id": "PROC-MAT-ga-03-ga:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000546",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 60000,
+          "process_id": "PROC-MAT-ga-03-ga:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000547",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 60000,
+          "process_id": "PROC-MAT-ga-03-ga:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000556",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 61000,
+          "process_id": "PROC-MAT-ga-03-ga:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000572",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 64000,
+          "process_id": "PROC-MAT-ga-03-ga:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000578",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 65000,
+          "process_id": "PROC-MAT-ga-03-ga:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000591",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 66000,
+          "process_id": "PROC-MAT-ga-03-ga:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000627",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 72000,
+          "process_id": "PROC-MAT-ga-03-ga:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000628",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 72000,
+          "process_id": "PROC-MAT-ga-03-ga:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    },
+    {
+      "product_id": "gi",
+      "material_id": "MAT-gi-01",
+      "input_version_id": "MAT-gi-01:V02",
+      "hot_metal_version_id": "MAT-gi-01:V03",
+      "bof_output_version_id": "MAT-gi-01:V04",
+      "transfer_id": "TR-PROC-MAT-gi-01-gi:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 9000,
+      "bof_wait_ms": 2000,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000469",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 50000,
+          "process_id": "PROC-MAT-gi-01-gi:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000518",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 56000,
+          "process_id": "PROC-MAT-gi-01-gi:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000519",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 56000,
+          "process_id": "PROC-MAT-gi-01-gi:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000581",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 65000,
+          "process_id": "PROC-MAT-gi-01-gi:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000582",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 65000,
+          "process_id": "PROC-MAT-gi-01-gi:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000590",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 66000,
+          "process_id": "PROC-MAT-gi-01-gi:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000606",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 69000,
+          "process_id": "PROC-MAT-gi-01-gi:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000608",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 70000,
+          "process_id": "PROC-MAT-gi-01-gi:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000632",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 72000,
+          "process_id": "PROC-MAT-gi-01-gi:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000656",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 78000,
+          "process_id": "PROC-MAT-gi-01-gi:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000657",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 78000,
+          "process_id": "PROC-MAT-gi-01-gi:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    },
+    {
+      "product_id": "go",
+      "material_id": "MAT-go-01",
+      "input_version_id": "MAT-go-01:V02",
+      "hot_metal_version_id": "MAT-go-01:V03",
+      "bof_output_version_id": "MAT-go-01:V04",
+      "transfer_id": "TR-PROC-MAT-go-01-go:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 8000,
+      "bof_wait_ms": 3000,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000523",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 56000,
+          "process_id": "PROC-MAT-go-01-go:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000559",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 62000,
+          "process_id": "PROC-MAT-go-01-go:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000560",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 62000,
+          "process_id": "PROC-MAT-go-01-go:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000611",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 70000,
+          "process_id": "PROC-MAT-go-01-go:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000612",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 70000,
+          "process_id": "PROC-MAT-go-01-go:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000621",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 71000,
+          "process_id": "PROC-MAT-go-01-go:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000643",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 74000,
+          "process_id": "PROC-MAT-go-01-go:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000647",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 75000,
+          "process_id": "PROC-MAT-go-01-go:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000658",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 78000,
+          "process_id": "PROC-MAT-go-01-go:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000695",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 84000,
+          "process_id": "PROC-MAT-go-01-go:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000696",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 84000,
+          "process_id": "PROC-MAT-go-01-go:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    },
+    {
+      "product_id": "hgi",
+      "material_id": "MAT-hgi-01",
+      "input_version_id": "MAT-hgi-01:V02",
+      "hot_metal_version_id": "MAT-hgi-01:V03",
+      "bof_output_version_id": "MAT-hgi-01:V04",
+      "transfer_id": "TR-PROC-MAT-hgi-01-hgi:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 22000,
+      "bof_wait_ms": 0,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000566",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 62000,
+          "process_id": "PROC-MAT-hgi-01-hgi:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000600",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 68000,
+          "process_id": "PROC-MAT-hgi-01-hgi:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000601",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 68000,
+          "process_id": "PROC-MAT-hgi-01-hgi:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000738",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 90000,
+          "process_id": "PROC-MAT-hgi-01-hgi:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000739",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 90000,
+          "process_id": "PROC-MAT-hgi-01-hgi:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000746",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 91000,
+          "process_id": "PROC-MAT-hgi-01-hgi:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000764",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 94000,
+          "process_id": "PROC-MAT-hgi-01-hgi:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000770",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 95000,
+          "process_id": "PROC-MAT-hgi-01-hgi:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000774",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 95000,
+          "process_id": "PROC-MAT-hgi-01-hgi:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000808",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 101000,
+          "process_id": "PROC-MAT-hgi-01-hgi:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000809",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 101000,
+          "process_id": "PROC-MAT-hgi-01-hgi:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    },
+    {
+      "product_id": "hr",
+      "material_id": "MAT-hr-01",
+      "input_version_id": "MAT-hr-01:V02",
+      "hot_metal_version_id": "MAT-hr-01:V03",
+      "bof_output_version_id": "MAT-hr-01:V04",
+      "transfer_id": "TR-PROC-MAT-hr-01-hr:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 26000,
+      "bof_wait_ms": 0,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000603",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 68000,
+          "process_id": "PROC-MAT-hr-01-hr:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000640",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 74000,
+          "process_id": "PROC-MAT-hr-01-hr:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000641",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 74000,
+          "process_id": "PROC-MAT-hr-01-hr:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000794",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 100000,
+          "process_id": "PROC-MAT-hr-01-hr:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000795",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 100000,
+          "process_id": "PROC-MAT-hr-01-hr:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000810",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 101000,
+          "process_id": "PROC-MAT-hr-01-hr:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000819",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 104000,
+          "process_id": "PROC-MAT-hr-01-hr:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000824",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 105000,
+          "process_id": "PROC-MAT-hr-01-hr:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000827",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 105000,
+          "process_id": "PROC-MAT-hr-01-hr:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000867",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 111000,
+          "process_id": "PROC-MAT-hr-01-hr:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000868",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 111000,
+          "process_id": "PROC-MAT-hr-01-hr:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    },
+    {
+      "product_id": "ngo",
+      "material_id": "MAT-ngo-01",
+      "input_version_id": "MAT-ngo-01:V02",
+      "hot_metal_version_id": "MAT-ngo-01:V03",
+      "bof_output_version_id": "MAT-ngo-01:V04",
+      "transfer_id": "TR-PROC-MAT-ngo-01-ngo:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 25000,
+      "bof_wait_ms": 1000,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000644",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 74000,
+          "process_id": "PROC-MAT-ngo-01-ngo:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000669",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 80000,
+          "process_id": "PROC-MAT-ngo-01-ngo:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000670",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 80000,
+          "process_id": "PROC-MAT-ngo-01-ngo:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000825",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 105000,
+          "process_id": "PROC-MAT-ngo-01-ngo:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000826",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 105000,
+          "process_id": "PROC-MAT-ngo-01-ngo:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000838",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 106000,
+          "process_id": "PROC-MAT-ngo-01-ngo:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000862",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 109000,
+          "process_id": "PROC-MAT-ngo-01-ngo:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000864",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 110000,
+          "process_id": "PROC-MAT-ngo-01-ngo:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000870",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 111000,
+          "process_id": "PROC-MAT-ngo-01-ngo:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000922",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 117000,
+          "process_id": "PROC-MAT-ngo-01-ngo:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000923",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 117000,
+          "process_id": "PROC-MAT-ngo-01-ngo:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    },
+    {
+      "product_id": "plate",
+      "material_id": "MAT-plate-01",
+      "input_version_id": "MAT-plate-01:V02",
+      "hot_metal_version_id": "MAT-plate-01:V03",
+      "bof_output_version_id": "MAT-plate-01:V04",
+      "transfer_id": "TR-PROC-MAT-plate-01-plate:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 24000,
+      "bof_wait_ms": 2000,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000680",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 80000,
+          "process_id": "PROC-MAT-plate-01-plate:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000716",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 86000,
+          "process_id": "PROC-MAT-plate-01-plate:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000717",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 86000,
+          "process_id": "PROC-MAT-plate-01-plate:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000865",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 110000,
+          "process_id": "PROC-MAT-plate-01-plate:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000866",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 110000,
+          "process_id": "PROC-MAT-plate-01-plate:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000869",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 111000,
+          "process_id": "PROC-MAT-plate-01-plate:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000903",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 114000,
+          "process_id": "PROC-MAT-plate-01-plate:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000915",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 115000,
+          "process_id": "PROC-MAT-plate-01-plate:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000924",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 117000,
+          "process_id": "PROC-MAT-plate-01-plate:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000982",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 123000,
+          "process_id": "PROC-MAT-plate-01-plate:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000983",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 123000,
+          "process_id": "PROC-MAT-plate-01-plate:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    },
+    {
+      "product_id": "slab",
+      "material_id": "MAT-slab-01",
+      "input_version_id": "MAT-slab-01:V02",
+      "hot_metal_version_id": "MAT-slab-01:V03",
+      "bof_output_version_id": "MAT-slab-01:V04",
+      "transfer_id": "TR-PROC-MAT-slab-01-slab:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 23000,
+      "bof_wait_ms": 3000,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000719",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 86000,
+          "process_id": "PROC-MAT-slab-01-slab:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000748",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 92000,
+          "process_id": "PROC-MAT-slab-01-slab:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000749",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 92000,
+          "process_id": "PROC-MAT-slab-01-slab:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000916",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 115000,
+          "process_id": "PROC-MAT-slab-01-slab:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000917",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 115000,
+          "process_id": "PROC-MAT-slab-01-slab:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000920",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 116000,
+          "process_id": "PROC-MAT-slab-01-slab:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000942",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 119000,
+          "process_id": "PROC-MAT-slab-01-slab:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000960",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 120000,
+          "process_id": "PROC-MAT-slab-01-slab:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000984",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 123000,
+          "process_id": "PROC-MAT-slab-01-slab:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00001035",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 129000,
+          "process_id": "PROC-MAT-slab-01-slab:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00001036",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 129000,
+          "process_id": "PROC-MAT-slab-01-slab:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    },
+    {
+      "product_id": "wire",
+      "material_id": "MAT-wire-01",
+      "input_version_id": "MAT-wire-01:V02",
+      "hot_metal_version_id": "MAT-wire-01:V03",
+      "bof_output_version_id": "MAT-wire-01:V04",
+      "transfer_id": "TR-PROC-MAT-wire-01-wire:cs-bof-PATH-BF-A--BOF-A",
+      "dispatch_wait_ms": 5000,
+      "bof_wait_ms": 0,
+      "events": [
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000963",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 120400,
+          "process_id": "PROC-MAT-wire-01-wire:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000992",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 126400,
+          "process_id": "PROC-MAT-wire-01-wire:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00000993",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 126400,
+          "process_id": "PROC-MAT-wire-01-wire:cs-bf",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00001057",
+          "event_type": "TRANSFER_STARTED",
+          "at_ms": 131400,
+          "process_id": "PROC-MAT-wire-01-wire:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00001058",
+          "event_type": "TRANSFER_LOADING",
+          "at_ms": 131400,
+          "process_id": "PROC-MAT-wire-01-wire:cs-bof",
+          "from_location_id": "OPS-BF-A-BUFFER",
+          "to_location_id": "OPS-CRANE-BF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00001066",
+          "event_type": "TRANSFER_DEPARTED",
+          "at_ms": 132400,
+          "process_id": "PROC-MAT-wire-01-wire:cs-bof",
+          "from_location_id": "OPS-CRANE-BF-A-HOOK",
+          "to_location_id": "OPS-TORPEDO-A-CARGO"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00001096",
+          "event_type": "TRANSFER_UNLOADING",
+          "at_ms": 135400,
+          "process_id": "PROC-MAT-wire-01-wire:cs-bof",
+          "from_location_id": "OPS-TORPEDO-A-CARGO",
+          "to_location_id": "OPS-CRANE-BOF-A-HOOK"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00001106",
+          "event_type": "TRANSFER_ARRIVED",
+          "at_ms": 136400,
+          "process_id": "PROC-MAT-wire-01-wire:cs-bof",
+          "from_location_id": "OPS-CRANE-BOF-A-HOOK",
+          "to_location_id": "OPS-BOF-A-ENTRY"
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00001110",
+          "event_type": "PROCESS_STARTED",
+          "at_ms": 136400,
+          "process_id": "PROC-MAT-wire-01-wire:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00001148",
+          "event_type": "PROCESS_COMPLETED",
+          "at_ms": 142400,
+          "process_id": "PROC-MAT-wire-01-wire:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        },
+        {
+          "id": "OPS-RUN-a52f15ae0178403ea80b47b2b5e3d2d3:E00001149",
+          "event_type": "MATERIAL_TRANSFORMED",
+          "at_ms": 142400,
+          "process_id": "PROC-MAT-wire-01-wire:cs-bof",
+          "from_location_id": null,
+          "to_location_id": null
+        }
+      ]
+    }
+  ]
+}

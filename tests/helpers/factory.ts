@@ -95,9 +95,10 @@ export async function compareScreenshotPixels(page: Page, actual: Buffer, empty:
 const ChromeEventSchema = z.object({ name: z.string(), ts: finite.optional(), ph: z.string().optional() }).passthrough();
 
 /** A separate context starts its own uninterrupted video and trace before the first navigation. */
-export async function startFactoryObservation(browser: Browser, baseURL: string, testInfo: TestInfo) {
+export async function startFactoryObservation(browser: Browser, baseURL: string, testInfo: TestInfo, prefix = '', viewport = { width: 1440, height: 1000 }) {
   const identity = await readQaIdentity();
-  const context = await browser.newContext({ baseURL, viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block', recordVideo: { dir: testInfo.outputPath('continuous'), size: { width: 1440, height: 1000 } } });
+  if (![viewport.width, viewport.height].every(value => Number.isInteger(value) && value > 0 && value <= 4096)) throw new FactoryObservationError('Invalid observation viewport');
+  const context = await browser.newContext({ baseURL, viewport, serviceWorkers: 'block', recordVideo: { dir: testInfo.outputPath(`${prefix}continuous`), size: viewport } });
   const failures = captureBrowserFailures(context, baseURL), guard = await guardBrowserMutations(context);
   // This spec disables auto tracing for these cases so this context has one explicit trace owner.
   await context.tracing.start({ screenshots: true, snapshots: true, sources: true });
@@ -112,7 +113,7 @@ export async function startFactoryObservation(browser: Browser, baseURL: string,
       session.once('Tracing.tracingComplete', () => { clearTimeout(timer); resolve(); });
     });
     await session.send('Tracing.end'); await completed;
-    const chromePath = testInfo.outputPath('chrome-frames.json'), tracePath = testInfo.outputPath('observer-trace.zip'), videoPath = testInfo.outputPath('continuous.webm');
+    const chromePath = testInfo.outputPath(`${prefix}chrome-frames.json`), tracePath = testInfo.outputPath(`${prefix}observer-trace.zip`), videoPath = testInfo.outputPath(`${prefix}continuous.webm`);
     await writeFile(chromePath, JSON.stringify({ traceEvents: events }));
     const counts: Record<string, number> = {};
     for (const event of events) counts[event.name] = (counts[event.name] ?? 0) + 1;
@@ -120,7 +121,7 @@ export async function startFactoryObservation(browser: Browser, baseURL: string,
     const presentedFrameEvents = counts['FramePresented'] ?? 0;
     await context.tracing.stop({ path: tracePath });
     await guard.dispose(); failures.dispose(); await context.close(); await video.saveAs(videoPath);
-    await recordJson(testInfo, 'observer-browser-health', { failures: failures.failures, refusedMutations: guard.refused, identity });
+    await recordJson(testInfo, `${prefix}observer-browser-health`, { failures: failures.failures, refusedMutations: guard.refused, identity });
     failures.assertHealthy();
     if (guard.refused.length) throw new FactoryObservationError('Browser mutation ownership refused');
     return { video: await artifact(videoPath), trace: await artifact(tracePath), chrome: { artifact: await artifact(chromePath), events: counts, presentedFrameEvents, presentationConfirmed: presentedFrameEvents > 0 } };

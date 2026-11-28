@@ -7,6 +7,10 @@ export type OwnedIdentity = {
   readonly web_origin: string;
 };
 export const protectedPorts: readonly number[];
+export class QaStorageOwnershipError extends Error {}
+export type ManagedStorageRun = { readonly id: string; readonly directory: string; readonly evidence: string; readonly runtime: string; readonly ownerPid: number; readonly marker: Readonly<Record<string, unknown>>; readonly ipcCleanupDelegated?: boolean };
+export function managedStorageRun(root: string, env?: NodeJS.ProcessEnv): ManagedStorageRun;
+export function resolveManagedEvidence(storage: ManagedStorageRun, key: string): string;
 export function assertNoSymlink(path: string): void;
 export function assertFreshEvidenceDirectory(path: string): void;
 export function createOwnedEvidenceDirectory(path: string): string;

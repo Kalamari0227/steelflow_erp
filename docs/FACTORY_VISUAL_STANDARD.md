@@ -1,15 +1,18 @@
 # 공장 미술·상호작용·시각 검수 기준
 
-기준일 2026-10-25. T7은 후속 자산·화면 구현의 **설계 및 증거 접수 계약**이다. 현재 앱이 아래 외관·기구·상호작용을 구현했다거나 실제 GLB/픽셀 검수를 통과했다는 보고가 아니다. [검수표](../shared/visual-review-matrix.json)의 모든 행은 `pending`, 증거는 빈 배열이다. 기존 T4 메타데이터 시험도 실제 형상·동작의 증거로 승격하지 않는다.
+기준일 2026-11-06. 미니어처 재정렬 Task2는 사용자 확정 **밝고 정돈된 게임형 미니어처** 미술과 이야기·카메라 기준을 고정한다. 기존 T7의 **설계 및 증거 접수 계약**을 보존한다. 현재 앱이 아래 외관·기구·상호작용을 구현했다거나 실제 GLB/픽셀 검수를 통과했다는 보고가 아니다. [검수표](../shared/visual-review-matrix.json)의 모든 행은 `pending`, 증거는 빈 배열이다. 기존 T4 메타데이터 시험도 실제 형상·동작의 증거로 승격하지 않는다.
+
+전체 이야기·20제품·카메라 구도는 [MINIATURE_STORYBOARD.md](MINIATURE_STORYBOARD.md), 기계 판독 계약은 [miniature-visual-rubric.json](../shared/miniature-visual-rubric.json)이다. 이 설계의 시각 판정은 `pending_task6_actual_pixels`이며 Task6 실제 픽셀 검토 전에는 PASS가 아니다.
 
 구현 수치는 [visualTokens.ts](../src/operations/scene/visualTokens.ts), 등록·증거 접수는 [visualReview.ts](../src/operations/scene/visualReview.ts)가 소유한다. 이 문서는 이번 범위에서 사용하는 디자인 시스템 계약이며 새 DESIGN.md나 별도 화면·패키지를 만들지 않는다. 자산의 좌표·기구·라이선스·semantic ID는 [ASSET_STANDARD.md](ASSET_STANDARD.md), [asset-requirements.json](../shared/asset-requirements.json), [asset-manifest.schema.json](../shared/asset-manifest.schema.json)을 따른다. 제조 의미는 [FACTORY_PROCESS_REFERENCES.md](FACTORY_PROCESS_REFERENCES.md)와 exact source/requirement ID가 우선한다.
 
 ## 1. 참조를 읽은 결과와 채택 범위
 
-세 PNG와 [생성 프롬프트](../design/mockups/2026-10-25/prompts.md)를 직접 열람했다. 아래는 정적 합성 콘셉트의 관찰이며 실존 공장 측량이나 현재 제품 화면이 아니다.
+최신 warehouse frame01/06/08/18을 직접 보고, 세 PNG와 [생성 프롬프트](../design/mockups/2026-10-25/prompts.md)를 직접 열람했다. 아래는 정적 합성 콘셉트의 관찰이며 실존 공장 측량이나 현재 제품 화면이 아니다.
 
 | 참조 | 채택할 시각 구조 | 제품에서 교정할 점 |
 | --- | --- | --- |
+| [WareTrack frame01/06/08/18](MINIATURE_STORYBOARD.md#참조를-적용하는-방법) | 밝은 회청 바닥, 정돈된 청색 외피·황색 작업주체, 얇은 경계, 부드러운 접촉 그림자, fork/소재/다음 도크를 함께 읽는 구도. | 큰 카드·굵은 파랑 경로·장식 재고를 복제하지 않는다. 원본 영상 전체 동작이나 SteelFlow 실제 화면의 성공 근거가 아니다. |
 | [A — miniature overview](../design/mockups/2026-10-25/a-miniature-overview.png) | 미색 지면·밝은 일광, 길고 청회색인 shed, 서로 다른 제강 설비 실루엣, 얇은 지형 가장자리, 황토색 크레인, 오른쪽 수면과 원료/제품 두 부두. 작은 우측 패널과 바닥 여백의 라벨. | 파이프·롤·크레인 수나 조합을 이미지에서 복사해 기구 근거로 쓰지 않는다. 따뜻한 선택 표시를 소재 발열과 구별한다. 조감도에서 코일/슬래브/벌크 적재 형태를 읽을 수 있어야 한다. |
 | [B — operations map](../design/mockups/2026-10-25/b-operations-map.png) | 넓은 곡선 차로, 대기장·회차장, 별도 용선선과 출하 철도, 원료 conveyor, 실제 이동면에 붙는 가는 teal 경로. 빈차와 적재차의 차이를 보여준다. | 선이 지붕을 관통하거나 도로 밖을 직선으로 잇지 않는다. 큰 검은 라벨 판·일괄 neon 경로·주문 목록의 색줄을 그대로 이식하지 않는다. 모든 라벨은 설비 실루엣과 겹침 검사를 한다. |
 | [C — material follow](../design/mockups/2026-10-25/c-material-follow.png) | 주변 야드·도로·부두 맥락을 유지하며 같은 열연 hall의 지붕만 절개한다. 가열→조압연→사상압연→냉각→권취의 긴 작업축과 받침 구조를 읽는다. | 여러 발광 구간을 선택 소재의 복제본으로 해석하지 않는다. 절개용 전시 모델·두 번째 clock·복제 설비를 생성하지 않는다. inset이 필요하면 동일 상태/카메라 projection만 사용한다. |
@@ -20,16 +23,18 @@
 
 | 용도 | token 값 | 적용 |
 | --- | --- | --- |
-| 바탕 / 지면 | `#f7f5ef` / `#e8e4d9` | 따뜻한 흰 gallery 배경, 얇은 실제 부지. 두꺼운 보드게임 받침 금지. |
-| shed blue / teal | `#7895a5` / `#638f94` | 기능별 긴 외피·기둥·트러스의 명암. 동일 상자 격자로 치환하지 않는다. |
+| 바탕 / 지면 | `#f5f7fb` / `#e7edf3` | 밝은 회청 gallery 배경, 얇은 실제 부지. 두꺼운 보드게임 받침 금지. |
+| shed blue / teal | `#477ac4` / `#438c9c` | 기능별 긴 외피·기둥·트러스의 명암. 동일 상자 격자로 치환하지 않는다. |
 | 구조용 / 노출 금속 | `#58656c` / `#aeb8bb` | 프레임과 작업 롤·코일의 물성 차이. 세부 silhouette는 금속색 하나로 뭉개지지 않는다. |
-| 크레인 도장 / 선택 | `#ce8c39` / `#b86b00` | 도장은 물체 색. 선택은 한 개체의 2px contour·glyph·패널. 선택 emissive=0. |
+| 크레인 도장 / 선택 | `#e5ab3b` / `#b86b00` | 도장은 물체 색. 선택은 한 개체의 2px contour·glyph·패널. 선택 emissive=0. |
 | 고온 소재 / 경로 | `#ff581c` / `#317f82` | 고온은 서버 material 상태, 경로는 실제 이동면 위 2px·opacity 0.45. 전역 bloom 없음. |
 | 본문 / 보조 / 면 | `#25313d` / `#52606b` / `#fffefa` | 색 대비는 실제 합성된 배경에서 검사. 3D 색만으로 경고를 전달하지 않는다. |
 
-PBR roughness/metalness: painted shed 0.72/0.12, 구조용 steel 0.55/0.72, 노출 steel 0.38/0.90, 도로 0.95/0, 지면 0.92/0, 물 0.28/0. 모든 수치는 **미술 설계값**이다. 원문 공장 치수·산업 재료 측정값·온도계 보정값이라고 표기하지 않는다. 과도한 mirror reflection, 동일 plastic 재질, 검은 금속 뭉침은 실패다.
+양식화한 직접 procedural mesh는 기능 실루엣·구조·작동부·지지·접점·형상변화를 유지하면 허용한다. 실사 texture·높은 polygon·Blender 외피 자체는 요건이 아니다. `art.style=bright_game_miniature`, `equalFidelity=all_products_and_variants`를 공통 token으로 고정한다.
 
-key `#fff2db`, intensity 2.4, 방향 [-0.6,1,0.5]; fill `#e6eff6`, intensity 1.1; exposure 1; 그림자 opacity 0.22/softness 1.2m를 초기 설계값으로 쓴다. 렌더러별 밝기 보정은 모든 가족을 같은 기준으로 캡처해 검토하며 임의 설비에만 광원을 추가해 결함을 숨기지 않는다. 기초·바퀴·코일 받침의 접촉 그림자는 읽히고 내부 작업부는 검게 소실되지 않아야 한다.
+PBR roughness/metalness: painted shed 0.68/0.12, 구조용 steel 0.55/0.72, 노출 steel 0.38/0.90, 도로 0.95/0, 지면 0.92/0, 물 0.28/0. 모든 수치는 **미술 설계값**이다. 원문 공장 치수·산업 재료 측정값·온도계 보정값이라고 표기하지 않는다. 과도한 mirror reflection, 동일 plastic 재질, 검은 금속 뭉침은 실패다.
+
+key `#fff2db`, intensity 2.4, 방향 [-0.6,1,0.5]; fill `#e6eff6`, intensity 1.1; exposure 1; 그림자 opacity 0.18/softness 1.2m를 초기 설계값으로 쓴다. 렌더러별 밝기 보정은 모든 가족을 같은 기준으로 캡처해 검토하며 임의 설비에만 광원을 추가해 결함을 숨기지 않는다. 기초·바퀴·코일 받침의 접촉 그림자는 읽히고 내부 작업부는 검게 소실되지 않아야 한다.
 
 좌표는 m, Y-up, +X 전방, physicalScale=1. 소재 mm는 /1000으로 변환한다. 카메라 확대와 LOD는 물리 형상 크기·지지점·시간을 바꾸지 않는다. 나무·사람·울타리·도로·hall도 동일 meter 환경에 속한다. 특정 설비만 보기 좋게 축소하거나 렌더러마다 다른 시계/단위를 쓰지 않는다. 원거리 항로는 연결된 외부 구간으로 표시한다.
 
@@ -98,7 +103,7 @@ equal polygon count는 요구하지 않는다. LOD 초기 거리180/650m와10% h
 
 `parseVisualReviewMatrix`는 exact ID 집합과 각 행의 target/profile/requirement/source/QA/policy/family 대응을 검증한다. 순서는 자유지만 중복·누락·알 수 없는 행·같은 개수를 유지한 치환은 실패다. 현행 수량은 고정 승인 분모가 아니다. 새 registry/binding/hall이 추가되면 그 행을 명시 추가해야 한다. matrix를 매 실행 자동 재생성해 누락을 숨기지 않는다. 후속 renderer는 `admitVisualInventory(matrix, actualTargetIds)`에 실제 kind/variant/placement ID 목록을 전달해야 한다. 이 함수는 입력 matrix를 먼저 검증하고 등록 밖의 새 실체를 거절한다. 현재 기존 renderer에 연결되었다는 주장은 하지 않는다.
 
-현재 연결은 coverage의 모든 QA 2,195행, T4 policy62행·binding180행(기존158+계획22)·계획 placement22행, 기존 hall31행, 명시 semantic proposal18행이다. 이는 **현재 관찰 수량**이며 테스트는 2,508이라는 상수를 승인 조건으로 사용하지 않는다. 기존 crane/vehicle/path와 새 raw receiving/customer/port 요구도 exact QA ID로 포함된다.
+기존 matrix 2,508행은 과거 관찰 수량이다. 2026-11-06 Task2 편집 전 실제 regression에서는 현재 coverage/policy/binding이 요구하는 2,575행과 67행 차이로 33시험 중 9개가 실패했다. Task2 소유 밖인 matrix/registry는 수정하지 않았으며 이 실패를 새 작업 성공으로 표시하지 않는다. 새 registry/binding의 명시 연결과 독립 검토는 별도 소유 작업이 해결해야 한다. 수량 상수 자체를 승인 조건으로 사용하지 않는다. 기존 crane/vehicle/path와 새 raw receiving/customer/port 요구도 exact QA ID로 포함된다.
 
 | profile | 적용·증거 책임 |
 | --- | --- |
@@ -109,13 +114,17 @@ equal polygon count는 요구하지 않는다. LOD 초기 거리180/650m와10% h
 
 `proposed-variant:*`는 ASSET_STANDARD의 dump/flatbed, coil/slab/bulk railcar, bulk/product ship, overhead/yard/port crane, raw/product berth, receiving/production/warehouse hall, road/rail/sea 고객 인도 요구를 놓치지 않기 위한 **계획 행**이다. 세부 고객 연결은 선택된 실제 leg를 뜻하며 모든 고객이 세 모드를 거친다는 뜻이 아니다. T4 `standard` binding을 상세 제작 완료로 간주하지 않는다. 실제 variant/placement가 확정되면 T4 정책·registry 검토와 함께 명시적으로 등록하고 해당 제안 행과 대응을 보존한다. 제안 ID를 실존 asset ID로 사용하지 않는다.
 
-현재 상태는 `pending`과 `evidence:[]`. 향후 `evidence_submitted`는 다음 구조가 갖추어진 **접수**일 뿐이며 `visual_approval`은 계속 `pending_actual_evidence`다. `complete`, `pass`, `approved`, reference PNG를 실제 증거로 대입하는 payload는 이 계약에서 거절한다.
+이 문서 작성 시 보존된 matrix의 제출 상태는 `pending`과 `evidence:[]`이며 현재 전체 정합성은 위 실패로 미통과다. 향후 `evidence_submitted`는 다음 구조가 갖추어진 **접수**일 뿐이며 `visual_approval`은 계속 `pending_actual_evidence`다. `complete`, `pass`, `approved`, reference PNG를 실제 증거로 대입하는 payload는 이 계약에서 거절한다.
 
 접수 레코드: author_id/reviewer_id(서로 다름), exact target_id, source_bundle_sha256, captured_at, captures[]. 각 capture에는 id, run_id/bundle_sha256/source_sha256/seed/revision/sim_ms, view/angle/state, image/API/scene_nodes의 `.omo/evidence/...` 경로+SHA256을 기록한다. video, artifact_manifest, independent_report도 경로+SHA256으로 연결한다. 모든 캡처는 같은 run/bundle/source/seed이고, 3각도는 같은 revision/sim_ms여야 한다. 상태 전이의 시각은 실제 순서를 유지한다. 임의 path/hash 문자열만으로 바이트 검증이 되지는 않는다.
 
 후속 T45 독립 검토자는 같은 소스 리비전의 실제 artifact를 열어 해시·헤더·크기·target/run/time·영상 연속성을 검증하고 각 rubric을 판정한다. 실제 API/scene의 pose·소켓·custody와 캡처를 대조하고, T12의 원본/GLB 재생성 검증을 연결한다. 해당 독립 보고서가 exact matrix row IDs를 열거하며, T43/T44 흐름 증거와 교차 연결한다. 최종 승인 ledger/판정은 별도 검증 게이트가 소유한다. **이 파서는 존재하지 않는 파일을 열어 검사하지 않으며, 접수 JSON의 verdict를 시각 PASS로 반환하지 않는다.** 기능·시각 검수 후 소스가 바뀌면 영향 행의 증거를 다시 캡처한다.
 
 ## 8. 실행·검증·남은 작업
+
+이번 Task2는 [스토리보드](MINIATURE_STORYBOARD.md)의 6이야기×before/work/after와 16차원 rubric을 납품한다. `parseMiniatureVisualRubric`은 전수 제품/등록 예시 variant/필수 camera·next target을 검사한다. `validateMiniatureFraming`은 실제 관측을 받아 가림·safe area·stale/run 불일치를 거절할 수 있는 입구다. 아직 runtime에 연결하지 않았고 관측값의 진실성·픽셀을 스스로 승인하지 않는다. 새 JSON/test와 문서가 장면 구현 증거를 대신하지 않는다.
+
+새 정확 명령은 `npm test -- src/operations/scene/miniatureVisual.test.ts -t "all_storyboards_and_tokens"`, `npm test -- src/operations/scene/miniatureVisual.test.ts -t "reject_physical_scale_or_missing_rubric"`이다. 관리 wrapper가 각 명령의 고유 `.artifacts/runs/<id>/evidence/`에 로그와 종료 결과를 보존한다. 타입 확인은 `node scripts/storage.mjs run --category manual -- node_modules/.bin/tsc --noEmit`을 사용한다. 아래 기존 T7 명령/기록은 역사적 절차이며 새 검증 성공을 뜻하지 않는다.
 
 프로젝트 루트에서 `npm test -- src/operations/scene/visualTokens.test.ts -t complete`, `-t unreviewed_variant`, 전체 해당 파일 시험을 실행한다. `tsc --noEmit --incremental --tsBuildInfoFile <owned-temp>/tsconfig.tsbuildinfo`로 개인 빌드정보를 사용한다. `parseVisualReviewJson`은 중복 JSON key까지 거절한다. actual module invocation과 failure 로그는 현재 T7 evidence 디렉터리에 기록한다.
 

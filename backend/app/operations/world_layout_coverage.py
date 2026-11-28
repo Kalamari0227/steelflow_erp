@@ -7,7 +7,7 @@ from app.operations.world_types import require
 from app.operations.world_spatial_types import SpatialCoverage
 from app.operations.world_clearance import local
 from tools.qa.coverage_expectations import PARTS
-from app.operations.world_layout_policy import FUNCTION_SECTIONS,RECEIPT_ENTRIES,OPTIONAL_EXIT_BRANCHES
+from app.operations.world_layout_policy import FUNCTION_SECTIONS,RECEIPT_ENTRIES,OPTIONAL_EXIT_BRANCHES,REQUIRED_CONNECTION_MODES
 
 
 def validate_coverage(world: FactoryWorld, requirements: LayoutRequirements) -> tuple[tuple[str,int],...]:
@@ -115,11 +115,8 @@ def validate_coverage(world: FactoryWorld, requirements: LayoutRequirements) -> 
             require(requirement.id in groups['source_function'],'scope_coverage',requirement.id)
             for binding in groups['source_function'][requirement.id]:
                 require(bool(binding.port_ids) and bool(binding.segment_ids),'scope_physical_contact',requirement.id)
-    required_modes={('BF-A','BOF-A'):'hot_metal',('BOF-A','LF-A'):'ladle',
-       ('LF-A','CAST-SLAB'):'ladle',('LF-A','CAST-BLOOM'):'ladle',('LF-A','CAST-BILLET'):'ladle',
-       ('ORE-SOURCE','CHARGE-A'):'conveyor',('SHIP','CUSTOMER'):'sea'}
     for item in inventory.compiled_connections:
-        mode=required_modes.get((item.from_equipment_id,item.to_equipment_id))
+        mode=REQUIRED_CONNECTION_MODES.get((item.from_equipment_id,item.to_equipment_id))
         if mode:
             require(any(segments[s].mode==mode for s in groups['connection'][item.id][0].segment_ids),
                     'product_transport_mode',item.id)
